@@ -1,6 +1,6 @@
 <article class="card" [class.sold-out]="soldOut">
   <div class="media">
-    <a class="img-link" [routerLink]="['/produs', product.slug]" [queryParams]="{ v: variant.id }" tabindex="-1" aria-hidden="true">
+    <a class="img-link" [appTrackClick]="product.id" [routerLink]="['/produs', product.slug]" [queryParams]="{ v: variant.id }" tabindex="-1" aria-hidden="true">
       <img [src]="variant.images[0] | photo: 560 : 620" [alt]="product.name + ', ' + variant.colorName" loading="lazy" width="560" height="620" />
       <img *ngIf="variant.images[1]" class="alt" [src]="variant.images[1] | photo: 560 : 620" alt="" loading="lazy" width="560" height="620" />
     </a>
@@ -35,7 +35,7 @@
   </div>
 
   <div class="body">
-    <h3 class="name"><a [routerLink]="['/produs', product.slug]" [queryParams]="{ v: variant.id }">{{ product.name }}</a></h3>
+    <h3 class="name"><a [appTrackClick]="product.id" [routerLink]="['/produs', product.slug]" [queryParams]="{ v: variant.id }">{{ product.name }}</a></h3>
     <a class="cat" [routerLink]="['/magazin']" [queryParams]="{ cat: categorySlug }">{{ categoryName }}</a>
     <div class="price">
       <del *ngIf="variant.oldPrice"><span class="sr-only">Preț vechi: </span>{{ variant.oldPrice | lei }}</del>

@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, map } from 'rxjs';
+import { AnalyticsService } from './analytics.service';
 import { CatalogService } from './catalog.service';
 import { CartItem, CartLine } from './models';
 import { StorageService } from './storage.service';
@@ -18,7 +19,7 @@ export class CartService {
   readonly count$ = this.items$.pipe(map(items => items.reduce((n, i) => n + i.qty, 0)));
   readonly subtotal$ = this.lines$.pipe(map(lines => lines.reduce((s, l) => s + l.lineTotal, 0)));
 
-  constructor(private catalog: CatalogService, private storage: StorageService) {
+  constructor(private catalog: CatalogService, private storage: StorageService, private analytics: AnalyticsService) {
     const saved = this.storage.get<CartItem[]>(KEY, []);
     // Drop anything that no longer exists in the catalog.
     this.items$.next(this.resolve(Array.isArray(saved) ? saved : []).map(({ productId, variantId, qty }) => ({ productId, variantId, qty })));
@@ -39,6 +40,7 @@ export class CartService {
     if (existing) existing.qty = next;
     else items.push({ productId, variantId, qty: next });
     this.commit(items.map(i => ({ ...i })));
+    this.analytics.track(productId, 'add_to_cart');
     return next;
   }
 

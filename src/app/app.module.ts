@@ -27,6 +27,7 @@ import { ProductBuyComponent } from './shared/product-buy/product-buy.component'
 import { ProductCardComponent } from './shared/product-card/product-card.component';
 import { QtyComponent } from './shared/qty.component';
 import { QuickViewComponent } from './shared/quick-view.component';
+import { TrackClickDirective } from './shared/track-click.directive';
 import { TrapFocusDirective } from './shared/trap-focus.directive';
 
 registerLocaleData(localeRo);
@@ -35,7 +36,7 @@ registerLocaleData(localeRo);
   declarations: [
     AppComponent,
     // shared
-    IconComponent, LeiPipe, PhotoPipe, TrapFocusDirective, QtyComponent, ProductCardComponent, ProductBuyComponent,
+    IconComponent, LeiPipe, PhotoPipe, TrapFocusDirective, TrackClickDirective, QtyComponent, ProductCardComponent, ProductBuyComponent,
     GalleryComponent, QuickViewComponent,
     // layout
     HeaderComponent, SearchBoxComponent, MobileMenuComponent, CartDrawerComponent, FooterComponent, ToastsComponent,

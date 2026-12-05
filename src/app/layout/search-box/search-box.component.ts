@@ -1,6 +1,7 @@
 import { Component, ElementRef, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Subject, combineLatest, debounceTime, distinctUntilChanged, filter, map, startWith, switchMap, takeUntil } from 'rxjs';
+import { AnalyticsService } from '../../core/analytics.service';
 import { CatalogService } from '../../core/catalog.service';
 import { Category, Product } from '../../core/models';
 import { defaultVariant } from '../../core/product-utils';
@@ -24,7 +25,7 @@ export class SearchBoxComponent implements OnInit, OnDestroy {
   private cat$ = new Subject<string>();
   private destroy$ = new Subject<void>();
 
-  constructor(private catalog: CatalogService, private router: Router, private route: ActivatedRoute, private host: ElementRef<HTMLElement>) {}
+  constructor(private catalog: CatalogService, private router: Router, private route: ActivatedRoute, private host: ElementRef<HTMLElement>, private analytics: AnalyticsService) {}
 
   ngOnInit(): void {
     this.catalog.getCategories().subscribe(c => (this.categories = c));
@@ -99,6 +100,7 @@ export class SearchBoxComponent implements OnInit, OnDestroy {
 
   goTo(p: Product): void {
     this.open = false;
+    this.analytics.track(p.id, 'click');
     this.router.navigate(['/produs', p.slug]);
   }
 

@@ -22,6 +22,7 @@ const routes: Routes = [
   { path: 'contact', component: InfoPageComponent, data: { page: 'contact' }, title: 'Contact – ShopIeftin' },
   { path: 'livrare', component: InfoPageComponent, data: { page: 'livrare' }, title: 'Livrare – ShopIeftin' },
   { path: 'retur', component: InfoPageComponent, data: { page: 'retur' }, title: 'Retur – ShopIeftin' },
+  { path: 'admin', loadComponent: () => import('./pages/admin/dashboard.component').then(m => m.DashboardComponent), title: 'Statistici – ShopIeftin' },
   { path: '**', component: NotFoundComponent, title: 'Pagina nu există – ShopIeftin' },
 ];
 

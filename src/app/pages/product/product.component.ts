@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subject, combineLatest, map, switchMap, takeUntil } from 'rxjs';
+import { AnalyticsService } from '../../core/analytics.service';
 import { CatalogService } from '../../core/catalog.service';
 import { Category, Product, ProductVariant } from '../../core/models';
 import { findVariant } from '../../core/product-utils';
@@ -86,7 +87,7 @@ export class ProductComponent implements OnInit, OnDestroy {
   tab: 'desc' | 'spec' | 'ship' = 'desc';
   private destroy$ = new Subject<void>();
 
-  constructor(private route: ActivatedRoute, private router: Router, private catalog: CatalogService, private title: Title) {}
+  constructor(private route: ActivatedRoute, private router: Router, private catalog: CatalogService, private title: Title, private analytics: AnalyticsService) {}
 
   ngOnInit(): void {
     combineLatest([this.route.paramMap, this.route.queryParamMap])
@@ -111,6 +112,7 @@ export class ProductComponent implements OnInit, OnDestroy {
           this.category = this.catalog.categoryById(p.categoryId);
           this.catalog.getRelated(p).subscribe(r => (this.related = r));
           this.title.setTitle(`${p.name} – ShopIeftin`);
+          this.analytics.track(p.id, 'view');
         }
       });
   }

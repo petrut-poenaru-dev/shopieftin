@@ -24,7 +24,7 @@
             <del *ngIf="s.variant.oldPrice"><span class="sr-only">Preț vechi: </span>{{ s.variant.oldPrice | lei }}</del>
             <ins>{{ s.variant.price | lei }}</ins>
           </p>
-          <a class="btn" [routerLink]="['/produs', s.product.slug]" [attr.tabindex]="i === index ? null : -1">Vezi produsul <app-icon name="arrow" size="16"></app-icon></a>
+          <a class="btn" [appTrackClick]="s.product.id" [routerLink]="['/produs', s.product.slug]" [attr.tabindex]="i === index ? null : -1">Vezi produsul <app-icon name="arrow" size="16"></app-icon></a>
         </div>
         <div class="media">
           <img [src]="s.variant.images[0] | photo: 1100 : 900" [alt]="s.product.name" width="1100" height="900"

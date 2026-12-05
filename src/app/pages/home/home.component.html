@@ -66,7 +66,7 @@
     </p>
     <div class="spot-actions">
       <button type="button" class="btn" (click)="buySpotlight()"><app-icon name="bag" size="18"></app-icon> Cumpără acum</button>
-      <a class="btn btn-outline" [routerLink]="['/produs', spotlight.slug]">Detalii produs</a>
+      <a class="btn btn-outline" [appTrackClick]="spotlight.id" [routerLink]="['/produs', spotlight.slug]">Detalii produs</a>
     </div>
   </div>
 </section>

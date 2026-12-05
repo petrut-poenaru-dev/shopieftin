@@ -4,6 +4,7 @@ import { AccountService } from '../core/account.service';
 import { CartService } from '../core/cart.service';
 import { CartLine } from '../core/models';
 import { StorageService } from '../core/storage.service';
+import { AnalyticsService } from '../core/analytics.service';
 import { PHONE_DISPLAY, whatsappUrl } from '../core/whatsapp';
 import { formatLei } from '../shared/pipes';
 
@@ -125,7 +126,7 @@ export class CheckoutComponent {
       terms: [false, Validators.requiredTrue],
   });
 
-  constructor(private fb: FormBuilder, public cart: CartService, private storage: StorageService, private account: AccountService) {}
+  constructor(private fb: FormBuilder, public cart: CartService, private storage: StorageService, private account: AccountService, private analytics: AnalyticsService) {}
 
   bad(name: string): boolean {
     const c = this.f.get(name);
@@ -145,6 +146,7 @@ export class CheckoutComponent {
 
     // Deschis direct din click (gest al utilizatorului), ca să nu fie blocat ca pop-up.
     window.open(url, '_blank', 'noopener');
+    new Set(lines.map(l => l.productId)).forEach(id => this.analytics.track(id, 'whatsapp'));
 
     const order: WhatsAppOrder = { number, total: sub + shipping, url };
     const orders = this.storage.get<unknown[]>('orders-whatsapp', []);
