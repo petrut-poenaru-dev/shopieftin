@@ -13,9 +13,10 @@ import { formatLei } from '../pipes';
  * Shared by the product page and the quick-view modal so both use the same data and logic.
  */
 @Component({
-  selector: 'app-product-buy',
-  templateUrl: './product-buy.component.html',
-  styleUrls: ['./product-buy.component.scss'],
+    selector: 'app-product-buy',
+    templateUrl: './product-buy.component.html',
+    styleUrls: ['./product-buy.component.scss'],
+    standalone: false
 })
 export class ProductBuyComponent implements OnChanges {
   @Input() product!: Product;

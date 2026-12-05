@@ -8,8 +8,8 @@ import { defaultVariant, discountPercent, stockLabel } from '../core/product-uti
 import { UiService } from '../core/ui.service';
 
 @Component({
-  selector: 'app-wishlist',
-  template: `
+    selector: 'app-wishlist',
+    template: `
     <div class="page-head"><div class="container"><h1>Favorite</h1>
       <ol class="crumbs" aria-label="Breadcrumb"><li><a routerLink="/">Acasă</a></li><li aria-current="page">Favorite</li></ol></div></div>
     <div class="container section-sm">
@@ -25,11 +25,12 @@ import { UiService } from '../core/ui.service';
         </ng-container>
       </ng-container>
     </div>`,
-  styles: [`
+    styles: [`
     .empty { text-align: center; padding: 50px 20px; color: var(--c-grey); display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .empty p { color: var(--c-text); max-width: 420px; }
     .bar { display: flex; justify-content: space-between; margin-bottom: 20px; color: var(--c-muted); }
   `],
+    standalone: false
 })
 export class WishlistComponent {
   readonly products$: Observable<Product[]>;
@@ -40,8 +41,8 @@ export class WishlistComponent {
 }
 
 @Component({
-  selector: 'app-compare',
-  template: `
+    selector: 'app-compare',
+    template: `
     <div class="page-head"><div class="container"><h1>Comparație produse</h1>
       <ol class="crumbs" aria-label="Breadcrumb"><li><a routerLink="/">Acasă</a></li><li aria-current="page">Comparație</li></ol></div></div>
     <div class="container section-sm">
@@ -83,7 +84,7 @@ export class WishlistComponent {
         </div>
       </ng-container>
     </div>`,
-  styles: [`
+    styles: [`
     .empty { text-align: center; padding: 50px 20px; color: var(--c-grey); display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .empty p { color: var(--c-text); }
     .table-wrap { overflow-x: auto; }
@@ -98,6 +99,7 @@ export class WishlistComponent {
     .disc { color: var(--c-sale); font-weight: 700; margin-left: 6px; }
     .spec { display: block; font-size: 14px; margin-bottom: 4px; }
   `],
+    standalone: false
 })
 export class CompareComponent {
   readonly products$: Observable<Product[]>;

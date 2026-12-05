@@ -3,8 +3,8 @@ import { CartService, FREE_SHIPPING_THRESHOLD } from '../core/cart.service';
 import { CartLine } from '../core/models';
 
 @Component({
-  selector: 'app-cart-page',
-  template: `
+    selector: 'app-cart-page',
+    template: `
     <div class="page-head"><div class="container"><h1>Coșul de cumpărături</h1>
       <ol class="crumbs" aria-label="Breadcrumb"><li><a routerLink="/">Acasă</a></li><li aria-current="page">Coș</li></ol></div></div>
     <div class="container section-sm" *ngIf="cart.lines$ | async as lines">
@@ -38,7 +38,7 @@ import { CartLine } from '../core/models';
         </aside>
       </div>
     </div>`,
-  styles: [`
+    styles: [`
     .empty { text-align: center; padding: 40px; }
     .grid { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: start; }
     .lines { width: 100%; border-collapse: collapse; }
@@ -63,6 +63,7 @@ import { CartLine } from '../core/models';
       td:nth-child(n+3):not(:last-child) { grid-column: 2; }
     }
   `],
+    standalone: false
 })
 export class CartPageComponent {
   readonly free = FREE_SHIPPING_THRESHOLD;

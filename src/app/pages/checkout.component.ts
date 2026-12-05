@@ -18,8 +18,8 @@ interface WhatsAppOrder {
  * Formularul strânge datele de livrare, apoi deschide WhatsApp cu mesajul comenzii precompletat.
  */
 @Component({
-  selector: 'app-checkout',
-  template: `
+    selector: 'app-checkout',
+    template: `
     <div class="page-head"><div class="container"><h1>Finalizare comandă</h1>
       <ol class="crumbs" aria-label="Breadcrumb"><li><a routerLink="/">Acasă</a></li><li><a routerLink="/cos">Coș</a></li><li aria-current="page">Finalizare</li></ol></div></div>
 
@@ -86,7 +86,7 @@ interface WhatsAppOrder {
         </ng-container>
       </ng-template>
     </div>`,
-  styles: [`
+    styles: [`
     .grid { display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start; }
     fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
     legend { font: 600 18px var(--font-head); text-transform: uppercase; margin-bottom: 18px; }
@@ -108,6 +108,7 @@ interface WhatsAppOrder {
     .done .btn app-icon { color: inherit; }
     @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .two, .three { grid-template-columns: 1fr; } }
   `],
+    standalone: false
 })
 export class CheckoutComponent {
   readonly phone = PHONE_DISPLAY;

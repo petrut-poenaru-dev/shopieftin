@@ -5,8 +5,8 @@ import { Category } from '../core/models';
 import { UiService } from '../core/ui.service';
 
 @Component({
-  selector: 'app-mobile-menu',
-  template: `
+    selector: 'app-mobile-menu',
+    template: `
     <ng-container *ngIf="ui.menuOpen$ | async">
       <div class="backdrop" (click)="ui.closeMenu()"></div>
       <aside class="drawer left" role="dialog" aria-modal="true" aria-label="Meniu" appTrapFocus (escape)="ui.closeMenu()">
@@ -34,7 +34,7 @@ import { UiService } from '../core/ui.service';
         </nav>
       </aside>
     </ng-container>`,
-  styles: [`
+    styles: [`
     .tabs { display: flex; align-items: stretch; border-bottom: 1px solid var(--c-line); }
     .tabs [role=tab] { flex: 1; border: 0; background: var(--c-cream); font: 600 13px var(--font-head); text-transform: uppercase; padding: 16px 0;
       border-bottom: 2px solid transparent; }
@@ -46,6 +46,7 @@ import { UiService } from '../core/ui.service';
     .list a:hover { background: var(--c-cream); color: var(--c-olive); }
     .list small { margin-left: auto; color: var(--c-muted); font-weight: 400; }
   `],
+    standalone: false
 })
 export class MobileMenuComponent implements OnInit {
   tab: 'menu' | 'cats' = 'menu';

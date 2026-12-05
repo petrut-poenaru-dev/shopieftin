@@ -5,8 +5,8 @@ import { CartLine } from '../core/models';
 import { UiService } from '../core/ui.service';
 
 @Component({
-  selector: 'app-cart-drawer',
-  template: `
+    selector: 'app-cart-drawer',
+    template: `
     <ng-container *ngIf="ui.cartOpen$ | async">
       <div class="backdrop" (click)="ui.closeCart()"></div>
       <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" appTrapFocus (escape)="ui.closeCart()">
@@ -58,7 +58,7 @@ import { UiService } from '../core/ui.service';
         </ng-container>
       </aside>
     </ng-container>`,
-  styles: [`
+    styles: [`
     .muted { color: var(--c-muted); font-weight: 400; }
     .empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--c-grey); padding: 30px; }
     .empty p { color: var(--c-text); font-weight: 600; }
@@ -78,6 +78,7 @@ import { UiService } from '../core/ui.service';
     .bar span { display: block; height: 100%; background: var(--c-olive); max-width: 100%; }
     .total { display: flex; justify-content: space-between; align-items: center; margin: 4px 0; font-weight: 700; font-size: 16px; }
   `],
+    standalone: false
 })
 export class CartDrawerComponent {
   readonly free = FREE_SHIPPING_THRESHOLD;

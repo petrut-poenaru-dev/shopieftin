@@ -45,13 +45,14 @@ const ICONS: Record<string, string> = {
 };
 
 @Component({
-  selector: 'app-icon',
-  template: `<svg viewBox="0 0 24 24" [attr.width]="size" [attr.height]="size" aria-hidden="true" focusable="false"
+    selector: 'app-icon',
+    template: `<svg viewBox="0 0 24 24" [attr.width]="size" [attr.height]="size" aria-hidden="true" focusable="false"
       fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
       <path [attr.d]="path" [attr.fill]="filled ? 'currentColor' : 'none'"></path>
     </svg>`,
-  styles: [':host{display:inline-flex;line-height:0;flex-shrink:0}'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    styles: [':host{display:inline-flex;line-height:0;flex-shrink:0}'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class IconComponent {
   @Input() name = '';

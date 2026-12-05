@@ -6,9 +6,10 @@ import { Category, Product } from '../../core/models';
 import { defaultVariant } from '../../core/product-utils';
 
 @Component({
-  selector: 'app-search-box',
-  templateUrl: './search-box.component.html',
-  styleUrls: ['./search-box.component.scss'],
+    selector: 'app-search-box',
+    templateUrl: './search-box.component.html',
+    styleUrls: ['./search-box.component.scss'],
+    standalone: false
 })
 export class SearchBoxComponent implements OnInit, OnDestroy {
   categories: Category[] = [];

@@ -4,8 +4,8 @@ import { findVariant } from '../core/product-utils';
 import { UiService } from '../core/ui.service';
 
 @Component({
-  selector: 'app-quick-view',
-  template: `
+    selector: 'app-quick-view',
+    template: `
     <ng-container *ngIf="ui.quickView$ | async as qv">
       <div class="backdrop" (click)="ui.closeQuickView()"></div>
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" appTrapFocus (escape)="ui.closeQuickView()"
@@ -21,7 +21,7 @@ import { UiService } from '../core/ui.service';
         </div>
       </div>
     </ng-container>`,
-  styles: [`
+    styles: [`
     .modal { position: fixed; z-index: 402; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(920px, calc(100vw - 24px));
       max-height: calc(100vh - 24px); overflow: auto; background: #fff; box-shadow: var(--shadow); animation: pop .2s ease; }
     @keyframes pop { from { opacity: 0; transform: translate(-50%, -46%); } }
@@ -35,6 +35,7 @@ import { UiService } from '../core/ui.service';
       app-gallery { display: block; max-width: 340px; margin: 0 auto; }
     }
   `],
+    standalone: false
 })
 export class QuickViewComponent {
   /** Variant picked inside the modal (null = use the one we were opened with). */

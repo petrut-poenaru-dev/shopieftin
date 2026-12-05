@@ -7,10 +7,11 @@ import { defaultVariant, discountPercent, inStock } from '../../core/product-uti
 import { UiService } from '../../core/ui.service';
 
 @Component({
-  selector: 'app-product-card',
-  templateUrl: './product-card.component.html',
-  styleUrls: ['./product-card.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Default,
+    selector: 'app-product-card',
+    templateUrl: './product-card.component.html',
+    styleUrls: ['./product-card.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Default,
+    standalone: false
 })
 export class ProductCardComponent implements OnChanges {
   @Input() product!: Product;

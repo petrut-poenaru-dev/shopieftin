@@ -8,8 +8,8 @@ import { Article } from '../core/models';
 
 /** Contact / Livrare / Retur – static content chosen by route data `page`. */
 @Component({
-  selector: 'app-info-page',
-  template: `
+    selector: 'app-info-page',
+    template: `
     <ng-container [ngSwitch]="page">
       <div class="page-head"><div class="container"><h1>{{ titles[page] }}</h1>
         <ol class="crumbs" aria-label="Breadcrumb"><li><a routerLink="/">Acasă</a></li><li aria-current="page">{{ titles[page] }}</li></ol></div></div>
@@ -59,7 +59,7 @@ import { Article } from '../core/models';
         </ng-container>
       </div>
     </ng-container>`,
-  styles: [`
+    styles: [`
     .prose { max-width: 900px; }
     .prose h2 { font-size: 20px; margin-top: 10px; }
     .bul { list-style: disc; padding-left: 20px; margin-bottom: 20px; } .bul li { margin-bottom: 6px; } .num { list-style: decimal; }
@@ -69,6 +69,7 @@ import { Article } from '../core/models';
     .ok { color: var(--c-olive); font-weight: 600; display: flex; gap: 8px; }
     @media (max-width: 767px) { .contact { grid-template-columns: 1fr; gap: 20px; } }
   `],
+    standalone: false
 })
 export class InfoPageComponent {
   page: 'contact' | 'livrare' | 'retur' = 'contact';
@@ -94,8 +95,8 @@ export class InfoPageComponent {
 }
 
 @Component({
-  selector: 'app-account',
-  template: `
+    selector: 'app-account',
+    template: `
     <div class="page-head"><div class="container"><h1>Contul meu</h1>
       <ol class="crumbs" aria-label="Breadcrumb"><li><a routerLink="/">Acasă</a></li><li aria-current="page">Cont</li></ol></div></div>
     <div class="container section-sm narrow">
@@ -121,7 +122,8 @@ export class InfoPageComponent {
         </form>
       </ng-template>
     </div>`,
-  styles: [`.narrow { max-width: 560px; } .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; } .err { color: var(--c-sale); font-size: 13px; }`],
+    styles: [`.narrow { max-width: 560px; } .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; } .err { color: var(--c-sale); font-size: 13px; }`],
+    standalone: false
 })
 export class AccountComponent {
   readonly f = this.fb.nonNullable.group({
@@ -141,8 +143,8 @@ export class AccountComponent {
 }
 
 @Component({
-  selector: 'app-articles',
-  template: `
+    selector: 'app-articles',
+    template: `
     <div class="page-head"><div class="container"><h1>Sfaturi</h1>
       <ol class="crumbs" aria-label="Breadcrumb"><li><a routerLink="/">Acasă</a></li><li aria-current="page">Sfaturi</li></ol></div></div>
     <div class="container section-sm list">
@@ -153,13 +155,14 @@ export class AccountComponent {
         <p>{{ a.excerpt }}</p>
       </article>
     </div>`,
-  styles: [`
+    styles: [`
     .list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
     img { width: 100%; aspect-ratio: 760/480; object-fit: cover; margin-bottom: 12px; }
     small { color: var(--c-olive); font-weight: 700; text-transform: uppercase; font-size: 12px; }
     h2 { font-size: 19px; margin: 6px 0; } h2 a:hover { color: var(--c-olive); } p { color: var(--c-muted); }
     @media (max-width: 900px) { .list { grid-template-columns: 1fr; } }
   `],
+    standalone: false
 })
 export class ArticlesComponent {
   readonly articles$: Observable<Article[]>;
@@ -169,8 +172,8 @@ export class ArticlesComponent {
 }
 
 @Component({
-  selector: 'app-article',
-  template: `
+    selector: 'app-article',
+    template: `
     <ng-container *ngIf="article$ | async as a; else nf">
       <div class="page-head"><div class="container"><h1>{{ a.title }}</h1>
         <ol class="crumbs" aria-label="Breadcrumb"><li><a routerLink="/">Acasă</a></li><li><a routerLink="/inspiratie">Sfaturi</a></li><li aria-current="page">{{ a.category }}</li></ol></div></div>
@@ -183,8 +186,9 @@ export class ArticlesComponent {
       </article>
     </ng-container>
     <ng-template #nf><div class="container section"><h1>Articolul nu a fost găsit</h1><a class="btn" routerLink="/inspiratie">Toate articolele</a></div></ng-template>`,
-  styles: [`.body { max-width: 820px; } img { width: 100%; height: auto; margin-bottom: 20px; } .meta { color: var(--c-olive); font-weight: 700; }
+    styles: [`.body { max-width: 820px; } img { width: 100%; height: auto; margin-bottom: 20px; } .meta { color: var(--c-olive); font-weight: 700; }
     .lead { font-size: 18px; } p { color: #4a4844; }`],
+    standalone: false
 })
 export class ArticleComponent {
   readonly article$: Observable<Article | undefined>;
@@ -194,8 +198,9 @@ export class ArticleComponent {
 }
 
 @Component({
-  selector: 'app-not-found',
-  template: `<div class="container section" style="text-align:center"><h1>Pagina nu a fost găsită</h1><p>Linkul poate fi greșit sau pagina a fost mutată.</p><a class="btn" routerLink="/">Prima pagină</a></div>`,
+    selector: 'app-not-found',
+    template: `<div class="container section" style="text-align:center"><h1>Pagina nu a fost găsită</h1><p>Linkul poate fi greșit sau pagina a fost mutată.</p><a class="btn" routerLink="/">Prima pagină</a></div>`,
+    standalone: false
 })
 export class NotFoundComponent implements OnInit {
   ngOnInit(): void {}

@@ -10,7 +10,10 @@ const stack: TrapFocusDirective[] = [];
  * emits `escape` on Escape (even if focus was lost to <body>, e.g. after a
  * button became disabled), locks page scroll and restores focus on close.
  */
-@Directive({ selector: '[appTrapFocus]' })
+@Directive({
+    selector: '[appTrapFocus]',
+    standalone: false
+})
 export class TrapFocusDirective implements AfterViewInit, OnDestroy {
   @Output() escape = new EventEmitter<void>();
   private previouslyFocused: HTMLElement | null = null;

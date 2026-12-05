@@ -3,8 +3,8 @@ import { CatalogService } from '../core/catalog.service';
 import { Category } from '../core/models';
 
 @Component({
-  selector: 'app-footer',
-  template: `
+    selector: 'app-footer',
+    template: `
     <section class="perks" aria-label="Avantaje">
       <div class="container perks-in">
         <div class="perk"><app-icon name="truck" size="30"></app-icon><div><strong>Livrare gratuită</strong><span>pentru comenzi peste 200 lei</span></div></div>
@@ -55,7 +55,7 @@ import { Category } from '../core/models';
         </div>
       </div>
     </footer>`,
-  styles: [`
+    styles: [`
     .perks { border-top: 1px solid var(--c-line); }
     .perks-in { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-top: 34px; padding-bottom: 34px; }
     .perk { display: flex; gap: 14px; align-items: center; color: var(--c-olive); }
@@ -76,6 +76,7 @@ import { Category } from '../core/models';
     @media (max-width: 1024px) { .perks-in { grid-template-columns: repeat(2, 1fr); } .cols { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 767px) { .perks-in { grid-template-columns: 1fr; gap: 16px; } .cols { grid-template-columns: 1fr 1fr; padding-top: 40px; } .about { grid-column: 1 / -1; } }
   `],
+    standalone: false
 })
 export class FooterComponent implements OnInit {
   categories: Category[] = [];

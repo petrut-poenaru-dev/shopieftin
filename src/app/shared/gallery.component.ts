@@ -2,8 +2,8 @@ import { Component, Input, OnChanges } from '@angular/core';
 
 /** Product gallery: images, plus an optional video shown as the last slide. */
 @Component({
-  selector: 'app-gallery',
-  template: `
+    selector: 'app-gallery',
+    template: `
     <div class="gallery">
       <div class="main">
         <img *ngIf="!onVideo" [src]="images[index] | photo: 1000 : 1100" [alt]="alt" width="1000" height="1100" />
@@ -26,7 +26,7 @@ import { Component, Input, OnChanges } from '@angular/core';
         </button>
       </div>
     </div>`,
-  styles: [`
+    styles: [`
     .main { position: relative; background: var(--c-cream); aspect-ratio: 1000/1100; overflow: hidden; border-radius: var(--radius); }
     .main img { width: 100%; height: 100%; object-fit: cover; }
     .main video { width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
@@ -43,6 +43,7 @@ import { Component, Input, OnChanges } from '@angular/core';
     .play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 20px;
       background: rgba(15, 20, 28, .45); }
   `],
+    standalone: false
 })
 export class GalleryComponent implements OnChanges {
   @Input() images: string[] = [];

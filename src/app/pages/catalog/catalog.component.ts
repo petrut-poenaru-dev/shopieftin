@@ -29,9 +29,10 @@ function toQuery(p: ParamMap): CatalogQuery {
 }
 
 @Component({
-  selector: 'app-catalog',
-  templateUrl: './catalog.component.html',
-  styleUrls: ['./catalog.component.scss'],
+    selector: 'app-catalog',
+    templateUrl: './catalog.component.html',
+    styleUrls: ['./catalog.component.scss'],
+    standalone: false
 })
 export class CatalogComponent implements OnInit, OnDestroy {
   readonly sortOptions = SORT_OPTIONS;

@@ -9,9 +9,10 @@ import { StorageService } from '../../core/storage.service';
 import { UiService } from '../../core/ui.service';
 
 @Component({
-  selector: 'app-home',
-  templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss'],
+    selector: 'app-home',
+    templateUrl: './home.component.html',
+    styleUrls: ['./home.component.scss'],
+    standalone: false
 })
 export class HomeComponent implements OnInit {
   readonly tabs: { id: ProductTab; label: string }[] = [

@@ -9,7 +9,10 @@ export function formatLei(value: number | null | undefined): string {
   return `${Number.isInteger(value) ? LEI_INT.format(value) : LEI_DEC.format(value)} lei`;
 }
 
-@Pipe({ name: 'lei' })
+@Pipe({
+    name: 'lei',
+    standalone: false
+})
 export class LeiPipe implements PipeTransform {
   transform(value: number | null | undefined): string {
     return formatLei(value);
@@ -20,7 +23,10 @@ export class LeiPipe implements PipeTransform {
  * Requests a resized photo from the image CDN (Unsplash supports `w`).
  * Local/other URLs are returned unchanged, so the store's own photos just work.
  */
-@Pipe({ name: 'photo' })
+@Pipe({
+    name: 'photo',
+    standalone: false
+})
 export class PhotoPipe implements PipeTransform {
   transform(url: string | null | undefined, width = 600, height?: number): string {
     if (!url) return '';

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
-  selector: 'app-qty',
-  template: `
+    selector: 'app-qty',
+    template: `
     <div class="qty" [class.sm]="small" role="group" [attr.aria-label]="'Cantitate' + (label ? ' pentru ' + label : '')">
       <button type="button" (click)="set(value - 1)" [disabled]="value <= min" aria-label="Scade cantitatea">
         <app-icon name="minus" size="14"></app-icon>
@@ -14,7 +14,7 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
         <app-icon name="plus" size="14"></app-icon>
       </button>
     </div>`,
-  styles: [`
+    styles: [`
     .qty { display: inline-flex; border: 1px solid var(--c-line); height: 44px; background: #fff; }
     .qty.sm { height: 34px; }
     button { width: 36px; border: 0; background: transparent; display: grid; place-items: center; }
@@ -25,7 +25,8 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
     input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     input:focus { outline: none; } .qty:focus-within { border-color: var(--c-text); }
   `],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class QtyComponent {
   @Input() value = 1;

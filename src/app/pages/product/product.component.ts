@@ -7,8 +7,8 @@ import { Category, Product, ProductVariant } from '../../core/models';
 import { findVariant } from '../../core/product-utils';
 
 @Component({
-  selector: 'app-product',
-  template: `
+    selector: 'app-product',
+    template: `
     <ng-container *ngIf="loaded">
       <div class="container" *ngIf="product && variant; else notFound">
         <ol class="crumbs left" aria-label="Breadcrumb">
@@ -54,7 +54,7 @@ import { findVariant } from '../../core/product-utils';
         <a class="btn" routerLink="/magazin">Înapoi la magazin</a>
       </div>
     </ng-template>`,
-  styles: [`
+    styles: [`
     .crumbs.left { justify-content: flex-start; padding: 24px 0; }
     .top { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
     .details { margin-top: 60px; border-top: 1px solid var(--c-line); }
@@ -70,6 +70,7 @@ import { findVariant } from '../../core/product-utils';
     .nf { text-align: center; padding: 100px 15px; }
     @media (max-width: 900px) { .top { grid-template-columns: 1fr; gap: 24px; } .crumbs.left { padding: 14px 0; } }
   `],
+    standalone: false
 })
 export class ProductComponent implements OnInit, OnDestroy {
   product?: Product;

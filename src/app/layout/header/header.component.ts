@@ -12,9 +12,10 @@ import { UiService } from '../../core/ui.service';
 type Panel = 'cats' | 'shop' | null;
 
 @Component({
-  selector: 'app-header',
-  templateUrl: './header.component.html',
-  styleUrls: ['./header.component.scss'],
+    selector: 'app-header',
+    templateUrl: './header.component.html',
+    styleUrls: ['./header.component.scss'],
+    standalone: false
 })
 export class HeaderComponent implements OnInit {
   categories: Category[] = [];

@@ -18,9 +18,10 @@ const SLIDES: { productId: string; eyebrow: string; title: string; text: string 
 ];
 
 @Component({
-  selector: 'app-hero-slider',
-  templateUrl: './hero-slider.component.html',
-  styleUrls: ['./hero-slider.component.scss'],
+    selector: 'app-hero-slider',
+    templateUrl: './hero-slider.component.html',
+    styleUrls: ['./hero-slider.component.scss'],
+    standalone: false
 })
 export class HeroSliderComponent implements OnInit, OnDestroy {
   slides: Slide[] = [];
