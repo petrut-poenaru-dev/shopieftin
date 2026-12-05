@@ -1,0 +1,120 @@
+<!-- Row 1: promo bar -->
+<div class="topbar">
+  <div class="container topbar-in">
+    <p class="promo"><app-icon name="truck" size="16"></app-icon> Livrare gratuită pentru comenzi de peste {{ freeShipping | lei }}</p>
+    <nav class="top-links" aria-label="Informații">
+      <a routerLink="/livrare">Livrare</a>
+      <a routerLink="/retur">Retur</a>
+      <a routerLink="/contact">Contact</a>
+      <a href="tel:+40757921706" class="phone"><app-icon name="phone" size="14"></app-icon> 0757 921 706</a>
+    </nav>
+  </div>
+</div>
+
+<!-- Row 2: logo / search / tools -->
+<header class="main">
+  <div class="container main-in">
+    <button type="button" class="icon-btn burger" (click)="ui.openMenu()" aria-label="Deschide meniul" aria-haspopup="dialog">
+      <app-icon name="menu" size="24"></app-icon>
+    </button>
+
+    <a routerLink="/" class="logo" aria-label="ShopIeftin – prima pagină">
+      <span class="mark" aria-hidden="true"><app-icon name="bag" size="22"></app-icon></span>
+      <span class="word">shop<span class="dot">ieftin</span></span>
+    </a>
+
+    <app-search-box class="search"></app-search-box>
+
+    <div class="tools">
+      <a routerLink="/cont" class="account">
+        <app-icon name="user" size="22" class="mob-only"></app-icon>
+        <span class="desk-only">{{ (account.user$ | async)?.name || 'Autentificare / Cont' }}</span>
+        <span class="sr-only mob-only">Contul meu</span>
+      </a>
+      <a routerLink="/favorite" class="icon-btn tool" [attr.aria-label]="'Favorite, ' + (wishlist.count$ | async) + ' produse'">
+        <app-icon name="heart" size="22"></app-icon>
+        <span class="badge-count">{{ wishlist.count$ | async }}</span>
+      </a>
+      <a routerLink="/comparatie" class="icon-btn tool" [attr.aria-label]="'Comparație, ' + (compare.count$ | async) + ' produse'">
+        <app-icon name="compare" size="22"></app-icon>
+        <span class="badge-count">{{ compare.count$ | async }}</span>
+      </a>
+      <button type="button" class="cart-btn" (click)="ui.openCart()" aria-haspopup="dialog"
+        [attr.aria-label]="'Coș, ' + (cart.count$ | async) + ' produse, total ' + ((cart.subtotal$ | async) | lei)">
+        <span class="icon-btn"><app-icon name="bag" size="22"></app-icon><span class="badge-count">{{ cart.count$ | async }}</span></span>
+        <span class="sum desk-only">{{ (cart.subtotal$ | async) | lei }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Row 3: categories + navigation (sticky) -->
+<div class="navbar">
+  <div class="container navbar-in">
+    <div class="cats" #catsBox (mouseenter)="hover('cats')" (mouseleave)="hover(null)" (focusout)="onFocusOut($event, catsBox)"
+      (keydown)="onPanelKey($event, catsBtn)">
+      <button #catsBtn type="button" class="cats-btn" (click)="toggle('cats')" [attr.aria-expanded]="panel === 'cats'" aria-controls="cats-panel">
+        <app-icon name="menu" size="18"></app-icon>
+        <span>Toate categoriile</span>
+        <app-icon name="chevron-down" size="16" class="chev"></app-icon>
+      </button>
+      <ul id="cats-panel" class="cats-list" [hidden]="panel !== 'cats'">
+        <li *ngFor="let c of categories">
+          <a [routerLink]="['/magazin']" [queryParams]="{ cat: c.slug }">
+            <app-icon [name]="c.icon" size="20"></app-icon>
+            <span>{{ c.name }}</span>
+            <small>{{ counts[c.id] || 0 }}</small>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <nav class="nav" aria-label="Navigare principală">
+      <ul>
+        <li><a routerLink="/" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }">Acasă</a></li>
+        <li class="has-mega" #shopBox (mouseenter)="hover('shop')" (mouseleave)="hover(null)" (focusout)="onFocusOut($event, shopBox)"
+          (keydown)="onPanelKey($event, shopBtn)">
+          <span class="split">
+            <a routerLink="/magazin" routerLinkActive="on">Magazin</a>
+            <button #shopBtn type="button" class="sub-toggle" (click)="toggle('shop')" [attr.aria-expanded]="panel === 'shop'"
+              aria-controls="mega-shop" aria-label="Arată categoriile magazinului">
+              <app-icon name="chevron-down" size="14"></app-icon>
+            </button>
+          </span>
+          <div id="mega-shop" class="mega" [hidden]="panel !== 'shop'">
+            <div class="mega-cols">
+              <div class="mega-col wide">
+                <h3>Accesorii auto</h3>
+                <ul>
+                  <li *ngFor="let c of categories">
+                    <a [routerLink]="['/magazin']" [queryParams]="{ cat: c.slug }">{{ c.name }} <small>({{ counts[c.id] || 0 }})</small></a>
+                    <span class="blurb">{{ c.blurb }}</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <h3>Descoperă</h3>
+                <ul>
+                  <li><a [routerLink]="['/magazin']" [queryParams]="{ sort: 'newest' }">Noutăți</a></li>
+                  <li><a [routerLink]="['/magazin']" [queryParams]="{ reduceri: 1 }">Reduceri</a></li>
+                  <li><a [routerLink]="['/magazin']" [queryParams]="{ stoc: 1 }">Disponibile imediat</a></li>
+                </ul>
+              </div>
+              <a class="mega-promo" [routerLink]="['/magazin']" [queryParams]="{ reduceri: 1 }">
+                <img [src]="megaImage | photo: 520 : 360" alt="" width="260" height="180" loading="lazy" />
+                <span class="promo-txt"><small>Până la -25%</small><strong>Reduceri de iarnă</strong></span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li><a [routerLink]="['/magazin']" [queryParams]="{ reduceri: 1 }">Reduceri</a></li>
+        <li><a routerLink="/inspiratie" routerLinkActive="on">Sfaturi</a></li>
+        <li><a routerLink="/contact" routerLinkActive="on">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-extra">
+      <a routerLink="/livrare" class="accent">Livrare & retur</a>
+    </div>
+  </div>
+</div>

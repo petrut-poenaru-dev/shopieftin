@@ -1,0 +1,52 @@
+<article class="card" [class.sold-out]="soldOut">
+  <div class="media">
+    <a class="img-link" [routerLink]="['/produs', product.slug]" [queryParams]="{ v: variant.id }" tabindex="-1" aria-hidden="true">
+      <img [src]="variant.images[0] | photo: 560 : 620" [alt]="product.name + ', ' + variant.colorName" loading="lazy" width="560" height="620" />
+      <img *ngIf="variant.images[1]" class="alt" [src]="variant.images[1] | photo: 560 : 620" alt="" loading="lazy" width="560" height="620" />
+    </a>
+
+    <div class="labels">
+      <span class="label sale" *ngIf="discount">-{{ discount }}%</span>
+      <span class="label new" *ngIf="isNew && !discount">Nou</span>
+      <span class="label out" *ngIf="soldOut">Stoc<br />epuizat</span>
+    </div>
+
+    <div class="actions" role="group" [attr.aria-label]="'Acțiuni pentru ' + product.name">
+      <button type="button" class="act" (click)="toggleWishlist()" [class.on]="wishlist.has(product.id)"
+        [attr.aria-pressed]="wishlist.has(product.id)" [attr.aria-label]="(wishlist.has(product.id) ? 'Elimină din favorite: ' : 'Adaugă la favorite: ') + product.name">
+        <app-icon name="heart" [filled]="wishlist.has(product.id)" size="18"></app-icon>
+        <span class="tip">Favorite</span>
+      </button>
+      <button type="button" class="act" (click)="toggleCompare()" [class.on]="compare.has(product.id)"
+        [attr.aria-pressed]="compare.has(product.id)" [attr.aria-label]="(compare.has(product.id) ? 'Elimină din comparație: ' : 'Adaugă la comparație: ') + product.name">
+        <app-icon name="compare" size="18"></app-icon>
+        <span class="tip">Compară</span>
+      </button>
+      <button type="button" class="act" (click)="quickView()" [attr.aria-label]="'Vizualizare rapidă: ' + product.name">
+        <app-icon name="eye" size="18"></app-icon>
+        <span class="tip">Vizualizare rapidă</span>
+      </button>
+    </div>
+
+    <button type="button" class="add" (click)="addToCart()" [disabled]="soldOut">
+      <app-icon name="bag" size="16"></app-icon>
+      {{ soldOut ? 'Indisponibil' : 'Adaugă în coș' }}
+    </button>
+  </div>
+
+  <div class="body">
+    <h3 class="name"><a [routerLink]="['/produs', product.slug]" [queryParams]="{ v: variant.id }">{{ product.name }}</a></h3>
+    <a class="cat" [routerLink]="['/magazin']" [queryParams]="{ cat: categorySlug }">{{ categoryName }}</a>
+    <div class="price">
+      <del *ngIf="variant.oldPrice"><span class="sr-only">Preț vechi: </span>{{ variant.oldPrice | lei }}</del>
+      <ins><span class="sr-only" *ngIf="variant.oldPrice">Preț redus: </span>{{ variant.price | lei }}</ins>
+    </div>
+    <div class="swatches" *ngIf="product.variants.length > 1" role="radiogroup" [attr.aria-label]="'Culoare pentru ' + product.name">
+      <button type="button" *ngFor="let v of product.variants" class="swatch sm" role="radio"
+        [class.active]="v.id === variant.id" [class.unavailable]="v.stock <= 0"
+        [style.background]="v.colorHex" [attr.aria-checked]="v.id === variant.id"
+        [attr.aria-label]="v.colorName + (v.stock <= 0 ? ' (stoc epuizat)' : '')" [title]="v.colorName"
+        (click)="selectVariant(v)"></button>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,36 @@
+<form class="search" role="search" (ngSubmit)="submit()" autocomplete="off">
+  <label class="sr-only" for="search-input">Caută produse</label>
+  <input id="search-input" class="q" type="search" name="q" placeholder="Caută produse…" [ngModel]="q" (ngModelChange)="onInput($event)"
+    (keydown)="onKeydown($event)" (focus)="open = results.length > 0 && q.trim().length >= 2"
+    role="combobox" aria-autocomplete="list" [attr.aria-expanded]="open" [attr.aria-controls]="listId"
+    [attr.aria-activedescendant]="open && active >= 0 ? 'sugg-' + active : null" />
+  <label class="sr-only" for="search-cat">Categorie</label>
+  <div class="cat-wrap">
+    <select id="search-cat" class="cat" name="cat" [ngModel]="cat" (ngModelChange)="onCat($event)">
+      <option value="">Toate categoriile</option>
+      <option *ngFor="let c of categories" [value]="c.slug">{{ c.name }}</option>
+    </select>
+    <app-icon name="chevron-down" size="14"></app-icon>
+  </div>
+  <button type="submit" class="go" aria-label="Caută"><app-icon name="search"></app-icon></button>
+
+  <div class="dropdown" *ngIf="open">
+    <ul [id]="listId" role="listbox" aria-label="Sugestii de produse">
+      <li *ngFor="let p of results; let i = index" [id]="'sugg-' + i" role="option" [attr.aria-selected]="i === active"
+        [class.active]="i === active" (mousedown)="$event.preventDefault()" (click)="goTo(p)" (mouseenter)="active = i">
+        <img [src]="imageOf(p) | photo: 90 : 100" alt="" width="45" height="50" />
+        <span class="t">
+          <span class="n">{{ p.name }}</span>
+          <span class="c">{{ categoryName(p) }}</span>
+        </span>
+        <span class="price">{{ priceOf(p) | lei }}</span>
+      </li>
+      <li *ngIf="!results.length" class="empty" role="option" aria-disabled="true">Niciun produs găsit pentru „{{ q }}”.</li>
+      <li [id]="'sugg-' + results.length" role="option" class="all" [class.active]="active === results.length"
+        [attr.aria-selected]="active === results.length" (mousedown)="$event.preventDefault()" (click)="submit()">
+        Vezi toate rezultatele <app-icon name="arrow" size="16"></app-icon>
+      </li>
+    </ul>
+  </div>
+  <p class="sr-only" aria-live="polite">{{ open ? results.length + ' sugestii disponibile' : '' }}</p>
+</form>

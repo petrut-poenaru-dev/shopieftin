@@ -1,0 +1,60 @@
+:host { display: block; }
+.card { position: relative; height: 100%; display: flex; flex-direction: column; }
+.media { position: relative; overflow: hidden; background: var(--c-cream); aspect-ratio: 560 / 620; }
+.img-link { display: block; height: 100%; }
+.media img { width: 100%; height: 100%; object-fit: cover; transition: opacity .4s, transform .6s; }
+.media img.alt { position: absolute; inset: 0; opacity: 0; }
+.sold-out .media img { filter: grayscale(.35); }
+
+.labels { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+
+.actions {
+  position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; background: #fff;
+  box-shadow: 0 0 8px rgba(0,0,0,.08); opacity: 0; transform: translateX(16px); transition: opacity .25s, transform .25s;
+}
+.act {
+  position: relative; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: #fff; color: var(--c-text);
+  &:hover, &.on { color: var(--c-olive); }
+  .tip {
+    position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; pointer-events: none;
+    background: var(--c-text); color: #fff; font-size: 12px; padding: 3px 8px; opacity: 0; transition: opacity .2s;
+  }
+  &:hover .tip, &:focus-visible .tip { opacity: 1; }
+}
+
+.add {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 44px; border: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--c-olive); color: #fff; font: 600 13px var(--font-head); text-transform: uppercase; letter-spacing: .3px;
+  transform: translateY(100%); transition: transform .25s, background .2s;
+  &:hover { background: var(--c-olive-dark); }
+  &:disabled { background: var(--c-grey); cursor: not-allowed; }
+}
+
+.card:hover, .card:focus-within {
+  .actions { opacity: 1; transform: none; }
+  .add { transform: none; }
+}
+.card:hover .media img.alt { opacity: 1; }
+.card:hover .media img:not(.alt):only-of-type { transform: scale(1.04); }
+
+/* Touch screens: no hover, so actions are always visible. */
+@media (hover: none) {
+  .actions { opacity: 1; transform: none; background: transparent; box-shadow: none; gap: 6px; }
+  .act { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 1px 4px rgba(0,0,0,.12); .tip { display: none; } }
+  .add { position: static; transform: none; height: 40px; font-size: 12px; }
+  .media { aspect-ratio: auto; img:not(.alt) { aspect-ratio: 560 / 620; height: auto; } img.alt { display: none; } }
+}
+
+.body { text-align: center; padding-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.name { font-size: 15px; font-weight: 500; margin: 0; a:hover { color: var(--c-olive); } }
+.cat { color: var(--c-muted); font-size: 13.5px; &:hover { color: var(--c-text); } }
+.price { font-size: 15px; }
+.swatches { justify-content: center; margin-top: 4px; }
+.swatch.sm { width: 20px; height: 20px; }
+
+@media (max-width: 767px) {
+  .labels { top: 6px; left: 6px; }
+  .actions { top: 6px; right: 6px; }
+  .name { font-size: 14px; }
+  .swatch.sm { width: 24px; height: 24px; }
+}

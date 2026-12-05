@@ -1,0 +1,136 @@
+<h1 class="sr-only">ShopIeftin – accesorii auto și produse utile</h1>
+
+<!-- 2. Slider principal (+ lista de categorii pe desktop) -->
+<app-hero-slider></app-hero-slider>
+
+<!-- 3. Categorii populare -->
+<section class="section" aria-labelledby="cats-title">
+  <div class="container">
+    <div class="section-title">
+      <span class="eyebrow">Magazinul ShopIeftin</span>
+      <h2 id="cats-title">Categorii populare</h2>
+      <p>Găsește rapid ce-ți trebuie, grupat pe categorii.</p>
+    </div>
+    <ul class="cat-grid">
+      <li *ngFor="let c of popular">
+        <a class="cat-card" [routerLink]="['/magazin']" [queryParams]="{ cat: c.slug }">
+          <span class="cat-img"><img [src]="c.image | photo: 480 : 560" [alt]="" width="480" height="560" loading="lazy" /></span>
+          <span class="cat-txt">
+            <strong>{{ c.name }}</strong>
+            <small>{{ counts[c.id] || 0 }} {{ (counts[c.id] || 0) === 1 ? 'produs' : 'produse' }}</small>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. Produse recomandate cu taburi -->
+<section class="section products" aria-labelledby="prod-title">
+  <div class="container">
+    <div class="section-title">
+      <span class="eyebrow">Alese pentru tine</span>
+      <h2 id="prod-title">Produse recomandate</h2>
+      <p>Vizitează magazinul pentru toate produsele disponibile.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Selecție produse">
+      <button type="button" *ngFor="let t of tabs; let i = index" role="tab" [id]="'tab-' + t.id" [attr.aria-selected]="tab === t.id"
+        [attr.aria-controls]="'panel-products'" [attr.tabindex]="tab === t.id ? 0 : -1" [class.on]="tab === t.id"
+        (click)="selectTab(t.id)" (keydown)="onTabKey($event, i)">{{ t.label }}</button>
+    </div>
+    <div id="panel-products" role="tabpanel" [attr.aria-labelledby]="'tab-' + tab">
+      <div class="product-grid">
+        <app-product-card *ngFor="let p of tabProducts" [product]="p"></app-product-card>
+      </div>
+      <p class="more"><a class="btn btn-outline" [routerLink]="['/magazin']" [queryParams]="tab === 'sale' ? { reduceri: 1 } : {}">Vezi toate produsele</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5a. Produs în prim-plan -->
+<section class="spotlight" *ngIf="spotlight && spotlightVariant" aria-labelledby="spot-title">
+  <div class="spot-media">
+    <img [src]="spotlightImage | photo: 1400 : 1000" [alt]="spotlight.name" width="1400" height="1000" loading="lazy" />
+  </div>
+  <div class="spot-text">
+    <span class="eyebrow">Produsul săptămânii</span>
+    <h2 id="spot-title">{{ spotlight.name }}</h2>
+    <p>{{ spotlight.description }}</p>
+    <ul class="mats">
+      <li *ngFor="let s of spotlight.specs"><app-icon name="check" size="16"></app-icon> {{ s.label }}: {{ s.value }}</li>
+    </ul>
+    <p class="price big">
+      <del *ngIf="spotlightVariant.oldPrice"><span class="sr-only">Preț vechi: </span>{{ spotlightVariant.oldPrice | lei }}</del>
+      <ins>{{ spotlightVariant.price | lei }}</ins>
+      <span class="save" *ngIf="spotlightDiscount">Economisești {{ spotlightDiscount }}%</span>
+    </p>
+    <div class="spot-actions">
+      <button type="button" class="btn" (click)="buySpotlight()"><app-icon name="bag" size="18"></app-icon> Cumpără acum</button>
+      <a class="btn btn-outline" [routerLink]="['/produs', spotlight.slug]">Detalii produs</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5b. Despre brand -->
+<section class="section about" aria-labelledby="about-title">
+  <div class="container about-in">
+    <div class="about-imgs">
+      <img [src]="aboutImage | photo: 700 : 800" alt="Rolă de lavete din microfibră în interiorul unei mașini" width="700" height="800" loading="lazy" />
+      <img class="small" [src]="aboutImage2 | photo: 420 : 420" alt="" width="420" height="420" loading="lazy" />
+    </div>
+    <div class="about-txt">
+      <span class="eyebrow">Despre noi</span>
+      <h2 id="about-title">Produse utile, la prețuri corecte</h2>
+      <p>Alegem produse practice, care rezolvă probleme reale: un parbriz fără gheață dimineața, un telefon încărcat pe drum, un interior curat în câteva minute. Descrierile sunt scurte și clare, ca să știi exact ce primești.</p>
+      <ul class="stats">
+        <li><strong>3–7 zile</strong><span>livrare prin curier</span></li>
+        <li><strong>30 de zile</strong><span>drept de retur</span></li>
+        <li><strong>WhatsApp</strong><span>comandă rapidă la 0757 921 706</span></li>
+      </ul>
+      <a class="btn btn-dark" routerLink="/contact">Contactează-ne</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5c. Newsletter -->
+<section class="newsletter" aria-labelledby="nl-title">
+  <div class="container nl-in">
+    <div>
+      <h2 id="nl-title">Abonează-te la newsletter</h2>
+      <p>Primești sfaturi utile și acces din timp la reduceri. <span class="demo-tag">Formular demonstrativ</span></p>
+    </div>
+    <form class="nl-form" (ngSubmit)="subscribe()" *ngIf="!newsletterDone; else nlDone" novalidate>
+      <label class="sr-only" for="nl-email">Adresa de e-mail</label>
+      <input id="nl-email" class="input" type="email" [formControl]="email" placeholder="Adresa ta de e-mail" autocomplete="email"
+        [class.invalid]="email.invalid && email.touched" [attr.aria-invalid]="email.invalid && email.touched" aria-describedby="nl-err" />
+      <button type="submit" class="btn">Abonează-te</button>
+      <span id="nl-err" class="nl-err" *ngIf="email.invalid && email.touched" role="alert">Introdu o adresă de e-mail validă.</span>
+    </form>
+    <ng-template #nlDone>
+      <p class="nl-done" role="status"><app-icon name="check"></app-icon> Mulțumim! (Simulare – adresa a fost salvată doar în acest browser, nu s-a trimis niciun e-mail.)</p>
+    </ng-template>
+  </div>
+</section>
+
+<!-- 5d. Articole de inspirație -->
+<section class="section" aria-labelledby="blog-title">
+  <div class="container">
+    <div class="section-title">
+      <span class="eyebrow">Jurnal</span>
+      <h2 id="blog-title">Sfaturi utile</h2>
+      <p>Ghiduri scurte și practice de la echipa noastră.</p>
+    </div>
+    <div class="posts">
+      <article class="post" *ngFor="let a of articles">
+        <a [routerLink]="['/inspiratie', a.slug]" class="post-img" tabindex="-1" aria-hidden="true">
+          <img [src]="a.image | photo: 760 : 480" alt="" width="760" height="480" loading="lazy" />
+          <span class="post-date">{{ a.date | date: 'd MMM' }}</span>
+        </a>
+        <span class="post-cat">{{ a.category }}</span>
+        <h3><a [routerLink]="['/inspiratie', a.slug]">{{ a.title }}</a></h3>
+        <p>{{ a.excerpt }}</p>
+        <a class="read" [routerLink]="['/inspiratie', a.slug]">Citește articolul<span class="sr-only">: {{ a.title }}</span></a>
+      </article>
+    </div>
+  </div>
+</section>

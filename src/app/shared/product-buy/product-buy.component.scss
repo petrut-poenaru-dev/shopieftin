@@ -1,0 +1,33 @@
+.buy { display: flex; flex-direction: column; gap: 4px; }
+.cat { color: var(--c-muted); font-size: 14px; text-transform: uppercase; letter-spacing: .4px; &:hover { color: var(--c-olive); } }
+.title { font-size: 30px; margin: 2px 0 6px; }
+.compact .title { font-size: 24px; }
+.rating { display: flex; align-items: center; gap: 10px; font-size: 14px; margin-bottom: 8px; }
+.stars {
+  position: relative; display: inline-block; width: 80px; height: 14px;
+  background: linear-gradient(90deg, var(--c-line) 0 100%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M8 0l2 4.6 5 .5-3.8 3.3 1.1 5L8 10.8 3.7 13.4l1.1-5L1 5.1l5-.5z'/%3E%3C/svg%3E") repeat-x left / 16px 14px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M8 0l2 4.6 5 .5-3.8 3.3 1.1 5L8 10.8 3.7 13.4l1.1-5L1 5.1l5-.5z'/%3E%3C/svg%3E") repeat-x left / 16px 14px;
+  span { position: absolute; inset: 0 auto 0 0; background: #e0a526; }
+}
+.muted { color: var(--c-muted); }
+.price.big { font-size: 24px; margin: 4px 0 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pill { width: auto; min-width: 0; height: 24px; border-radius: 12px; padding: 0 9px; font-size: 12px; }
+.short { color: var(--c-muted); margin-bottom: 14px; }
+.opt-label { margin: 0 0 8px; font-size: 14px; }
+.swatches { margin-bottom: 14px; }
+.swatch { width: 32px; height: 32px; }
+.stock { display: flex; align-items: center; gap: 6px; margin: 0 0 14px; }
+.cart-row { display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
+.add { flex: 1; min-width: 180px; }
+.wa { margin-top: 14px; }
+.wa-hint { color: var(--c-muted); font-size: 13px; margin: 6px 0 0; }
+.secondary { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 12px 0; }
+.sec-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 6px 0; font-size: 14px; font-weight: 600;
+  &:hover, &[aria-pressed='true'] { color: var(--c-olive); } }
+.meta { margin: 6px 0 0; font-size: 14px;
+  div { display: flex; gap: 6px; padding: 3px 0; }
+  dt { font-weight: 700; } dd { margin: 0; color: var(--c-muted); }
+}
+.full { margin-top: 14px; align-self: flex-start; }
+@media (max-width: 767px) { .title { font-size: 24px; } .compact .title { font-size: 20px; } }

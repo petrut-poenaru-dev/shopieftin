@@ -1,0 +1,47 @@
+<div class="container hero">
+  <nav class="side-cats" aria-label="Categorii">
+    <ul>
+      <li *ngFor="let c of categories">
+        <a [routerLink]="['/magazin']" [queryParams]="{ cat: c.slug }">
+          <app-icon [name]="c.icon" size="20"></app-icon>
+          <span>{{ c.name }}</span>
+          <app-icon name="chevron-right" size="14" class="chev"></app-icon>
+        </a>
+      </li>
+      <li class="all"><a routerLink="/magazin"><app-icon name="grid" size="20"></app-icon><span>Toate produsele</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="slider" aria-roledescription="carusel" aria-label="Produse evidențiate" (keydown)="onKey($event)">
+    <div class="track">
+      <article *ngFor="let s of slides; let i = index" class="slide" [class.on]="i === index" [attr.aria-hidden]="i !== index"
+        aria-roledescription="slide" [attr.aria-label]="(i + 1) + ' din ' + slides.length" [attr.inert]="i !== index ? '' : null">
+        <div class="text">
+          <span class="eyebrow">{{ s.eyebrow }}</span>
+          <h2 class="title">{{ s.title }}</h2>
+          <p class="desc">{{ s.text }}</p>
+          <p class="price">
+            <del *ngIf="s.variant.oldPrice"><span class="sr-only">Preț vechi: </span>{{ s.variant.oldPrice | lei }}</del>
+            <ins>{{ s.variant.price | lei }}</ins>
+          </p>
+          <a class="btn" [routerLink]="['/produs', s.product.slug]" [attr.tabindex]="i === index ? null : -1">Vezi produsul <app-icon name="arrow" size="16"></app-icon></a>
+        </div>
+        <div class="media">
+          <img [src]="s.variant.images[0] | photo: 1100 : 900" [alt]="s.product.name" width="1100" height="900"
+            [attr.loading]="i === 0 ? 'eager' : 'lazy'" />
+        </div>
+      </article>
+    </div>
+
+    <button type="button" class="arrow prev" (click)="go(index - 1)" aria-label="Slide-ul anterior"><app-icon name="chevron-left" size="22"></app-icon></button>
+    <button type="button" class="arrow next" (click)="go(index + 1)" aria-label="Slide-ul următor"><app-icon name="chevron-right" size="22"></app-icon></button>
+
+    <div class="controls">
+      <button type="button" *ngFor="let s of slides; let i = index" class="dot" [class.on]="i === index" (click)="go(i)"
+        [attr.aria-label]="'Mergi la slide-ul ' + (i + 1) + ': ' + s.product.name" [attr.aria-current]="i === index"></button>
+      <button type="button" class="play" (click)="togglePlay()" [attr.aria-label]="playing ? 'Oprește derularea automată' : 'Pornește derularea automată'">
+        <span aria-hidden="true">{{ playing ? '❚❚' : '▶' }}</span>
+      </button>
+    </div>
+  </section>
+</div>

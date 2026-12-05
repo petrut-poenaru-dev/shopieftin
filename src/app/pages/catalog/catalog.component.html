@@ -1,0 +1,124 @@
+<div class="page-head">
+  <div class="container">
+    <h1>{{ title }}</h1>
+    <ol class="crumbs" aria-label="Breadcrumb">
+      <li><a routerLink="/">Acasă</a></li>
+      <li><a routerLink="/magazin" [queryParams]="{}">Magazin</a></li>
+      <li *ngIf="category" aria-current="page">{{ category.name }}</li>
+    </ol>
+  </div>
+</div>
+
+<div class="container layout">
+  <div class="backdrop mob" *ngIf="filtersOpen" (click)="filtersOpen = false"></div>
+  <ng-template #filtersTpl>
+    <div class="f-head mob">
+      <h2>Filtre</h2>
+      <button type="button" class="icon-btn" (click)="filtersOpen = false" aria-label="Închide filtrele" data-autofocus><app-icon name="close"></app-icon></button>
+    </div>
+
+    <section class="f-block" aria-labelledby="f-cat">
+      <h2 id="f-cat">Categorii</h2>
+      <ul class="f-cats">
+        <li><button type="button" [class.on]="!query.cat" (click)="setCategory(null)">Toate</button></li>
+        <li *ngFor="let c of result?.categories">
+          <button type="button" [class.on]="query.cat === c.value" [attr.aria-pressed]="query.cat === c.value" (click)="setCategory(c.value)">
+            {{ c.label }} <small>({{ c.count }})</small>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="f-block" aria-labelledby="f-price">
+      <h2 id="f-price">Preț (lei)</h2>
+      <form class="f-price" (ngSubmit)="applyPrice()">
+        <label><span class="sr-only">Preț minim</span>
+          <input class="input" type="number" name="min" inputmode="numeric" min="0" [(ngModel)]="priceMin" [placeholder]="result?.priceRange?.min ?? 0" />
+        </label>
+        <span aria-hidden="true">–</span>
+        <label><span class="sr-only">Preț maxim</span>
+          <input class="input" type="number" name="max" inputmode="numeric" min="0" [(ngModel)]="priceMax" [placeholder]="result?.priceRange?.max ?? ''" />
+        </label>
+        <button type="submit" class="btn btn-dark btn-sm">Aplică</button>
+      </form>
+      <p class="hint" *ngIf="result">Între {{ result.priceRange.min | lei }} și {{ result.priceRange.max | lei }}</p>
+    </section>
+
+    <section class="f-block" aria-labelledby="f-color" *ngIf="result?.colors?.length">
+      <h2 id="f-color">Culoare</h2>
+      <ul class="f-colors">
+        <li *ngFor="let c of result?.colors">
+          <label class="check">
+            <input type="checkbox" [checked]="query.colors?.includes(c.value)" (change)="toggleColor(c.value)" />
+            <span class="dot" [style.background]="c.hex" aria-hidden="true"></span>
+            {{ c.label }} <small>({{ c.count }})</small>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <section class="f-block" aria-labelledby="f-avail">
+      <h2 id="f-avail">Disponibilitate</h2>
+      <label class="check"><input type="checkbox" [checked]="query.inStock" (change)="toggleFlag('stoc', $any($event.target).checked)" /> În stoc <small>({{ result?.inStockCount }})</small></label>
+      <label class="check"><input type="checkbox" [checked]="query.sale" (change)="toggleFlag('reduceri', $any($event.target).checked)" /> La reducere <small>({{ result?.saleCount }})</small></label>
+    </section>
+
+    <div class="f-foot mob">
+      <button type="button" class="btn btn-block" (click)="filtersOpen = false">Vezi {{ result?.total }} produse</button>
+    </div>
+  </ng-template>
+
+  <!-- Desktop sidebar -->
+  <aside class="filters desk" aria-label="Filtre">
+    <ng-container *ngTemplateOutlet="filtersTpl"></ng-container>
+  </aside>
+  <!-- Mobile drawer -->
+  <aside class="filters drawer left mob-drawer" *ngIf="filtersOpen" role="dialog" aria-modal="true" aria-label="Filtre"
+    appTrapFocus (escape)="filtersOpen = false">
+    <div class="scroll"><ng-container *ngTemplateOutlet="filtersTpl"></ng-container></div>
+  </aside>
+
+  <section class="results" aria-labelledby="results-count">
+    <div class="toolbar">
+      <button type="button" class="btn btn-outline btn-sm mob-inline" (click)="filtersOpen = true" aria-haspopup="dialog">
+        <app-icon name="filter" size="16"></app-icon> Filtre <span *ngIf="activeCount">({{ activeCount }})</span>
+      </button>
+      <p id="results-count" class="count" aria-live="polite">{{ result?.total }} {{ result?.total === 1 ? 'produs' : 'produse' }}</p>
+      <label class="sort">
+        <span>Sortează:</span>
+        <select class="select" [ngModel]="query.sort" (ngModelChange)="setSort($event)" aria-label="Sortează produsele">
+          <option *ngFor="let o of sortOptions" [value]="o.value">{{ o.label }}</option>
+        </select>
+      </label>
+    </div>
+
+    <ul class="chips" *ngIf="activeCount" aria-label="Filtre active">
+      <li *ngIf="category"><button type="button" (click)="setCategory(null)">{{ category.name }} <app-icon name="close" size="12"></app-icon><span class="sr-only">Elimină filtrul</span></button></li>
+      <li *ngIf="query.min != null || query.max != null">
+        <button type="button" (click)="update({ pret_min: null, pret_max: null })">
+          {{ query.min != null ? (query.min | lei) : '0' }} – {{ query.max != null ? (query.max | lei) : '∞' }} <app-icon name="close" size="12"></app-icon><span class="sr-only">Elimină filtrul</span>
+        </button>
+      </li>
+      <li *ngFor="let c of query.colors"><button type="button" (click)="toggleColor(c)">{{ colorLabel(c) }} <app-icon name="close" size="12"></app-icon><span class="sr-only">Elimină filtrul</span></button></li>
+      <li *ngIf="query.inStock"><button type="button" (click)="toggleFlag('stoc', false)">În stoc <app-icon name="close" size="12"></app-icon><span class="sr-only">Elimină filtrul</span></button></li>
+      <li *ngIf="query.sale"><button type="button" (click)="toggleFlag('reduceri', false)">La reducere <app-icon name="close" size="12"></app-icon><span class="sr-only">Elimină filtrul</span></button></li>
+      <li><button type="button" class="clear" (click)="clearAll()">Șterge filtrele</button></li>
+    </ul>
+
+    <div class="product-grid catalog-grid" *ngIf="result?.items?.length; else empty">
+      <app-product-card *ngFor="let p of result?.items" [product]="p"></app-product-card>
+    </div>
+    <ng-template #empty>
+      <div class="empty">
+        <p><strong>Nu am găsit produse pentru selecția ta.</strong></p>
+        <p>Încearcă alți termeni sau elimină câteva filtre.</p>
+        <button type="button" class="btn" (click)="clearAll()">Șterge filtrele</button>
+      </div>
+    </ng-template>
+
+    <nav class="pager" *ngIf="result && result.pages > 1" aria-label="Paginare">
+      <button type="button" *ngFor="let n of pageList" [class.on]="n === result.page" [attr.aria-current]="n === result.page ? 'page' : null"
+        (click)="goPage(n)">{{ n }}</button>
+    </nav>
+  </section>
+</div>

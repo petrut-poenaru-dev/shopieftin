@@ -1,0 +1,67 @@
+<div class="buy" [class.compact]="compact">
+  <a *ngIf="category" class="cat" [routerLink]="['/magazin']" [queryParams]="{ cat: category.slug }" (click)="compact && close()">{{ category.name }}</a>
+  <h1 *ngIf="!compact" class="title">{{ product.name }}</h1>
+  <h2 *ngIf="compact" class="title" id="qv-title">{{ product.name }}</h2>
+
+  <div class="rating" *ngIf="product.rating" [attr.aria-label]="'Evaluare ' + product.rating + ' din 5, ' + product.reviews + ' recenzii'">
+    <span class="stars" aria-hidden="true"><span [style.width.%]="product.rating * 20"></span></span>
+    <span class="muted">{{ product.rating | number: '1.1-1' }} · {{ product.reviews }} recenzii</span>
+  </div>
+
+  <p class="price big" aria-live="polite">
+    <del *ngIf="variant.oldPrice"><span class="sr-only">Preț vechi: </span>{{ variant.oldPrice | lei }}</del>
+    <ins><span class="sr-only">Preț: </span>{{ variant.price | lei }}</ins>
+    <span class="label sale pill" *ngIf="discount">-{{ discount }}%</span>
+  </p>
+
+  <p class="short">{{ product.shortDescription }}</p>
+
+  <div class="opt" *ngIf="product.variants.length > 1">
+    <p class="opt-label" id="color-label-{{ product.id }}">Culoare: <strong>{{ variant.colorName }}</strong></p>
+    <div class="swatches" role="radiogroup" [attr.aria-labelledby]="'color-label-' + product.id">
+      <button type="button" *ngFor="let v of product.variants; let i = index" class="swatch" role="radio"
+        [class.active]="v.id === variant.id" [class.unavailable]="v.stock <= 0" [style.background]="v.colorHex"
+        [attr.aria-checked]="v.id === variant.id" [attr.tabindex]="v.id === variant.id ? 0 : -1"
+        [attr.aria-label]="v.colorName + (v.stock <= 0 ? ', stoc epuizat' : '')" [title]="v.colorName"
+        (click)="select(v)" (keydown)="onSwatchKey($event, i)"></button>
+    </div>
+  </div>
+
+  <p class="stock {{ stock.level }}" aria-live="polite">
+    <app-icon [name]="stock.level === 'out' ? 'close' : 'check'" size="16"></app-icon> {{ stock.text }}
+    <span class="muted" *ngIf="inCart"> · {{ inCart }} în coș</span>
+  </p>
+
+  <div class="cart-row">
+    <app-qty [value]="qty" [max]="maxQty" (valueChange)="qty = $event" [label]="product.name"></app-qty>
+    <button type="button" class="btn add" (click)="addToCart()" [disabled]="!canAdd">
+      <app-icon name="bag" size="18"></app-icon>
+      {{ variant.stock <= 0 ? 'Stoc epuizat' : canAdd ? 'Adaugă în coș' : 'Stoc maxim în coș' }}
+    </button>
+  </div>
+
+  <a *ngIf="variant.stock > 0" class="btn btn-wa btn-block wa" [href]="whatsappLink" target="_blank" rel="noopener">
+    <app-icon name="chat" size="18"></app-icon> Comandă rapid pe WhatsApp
+  </a>
+  <p class="wa-hint">Toate comenzile se fac pe WhatsApp, la {{ phone }}.</p>
+
+  <div class="secondary">
+    <button type="button" class="sec-btn" (click)="toggleWishlist()" [attr.aria-pressed]="wishlist.has(product.id)">
+      <app-icon name="heart" size="18" [filled]="wishlist.has(product.id)"></app-icon>
+      {{ wishlist.has(product.id) ? 'În favorite' : 'Adaugă la favorite' }}
+    </button>
+    <button type="button" class="sec-btn" (click)="toggleCompare()" [attr.aria-pressed]="compare.has(product.id)">
+      <app-icon name="compare" size="18"></app-icon>
+      {{ compare.has(product.id) ? 'În comparație' : 'Compară' }}
+    </button>
+  </div>
+
+  <dl class="meta">
+    <div><dt>Cod produs:</dt><dd>{{ variant.sku }}</dd></div>
+    <div *ngFor="let s of product.specs"><dt>{{ s.label }}:</dt><dd>{{ s.value }}</dd></div>
+  </dl>
+
+  <a *ngIf="compact" class="link-btn full" [routerLink]="['/produs', product.slug]" [queryParams]="{ v: variant.id }" (click)="close()">
+    Vezi toate detaliile produsului
+  </a>
+</div>
