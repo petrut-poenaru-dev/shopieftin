@@ -17,7 +17,7 @@ import { Category } from '../core/models';
       <div class="container cols">
         <div class="col about">
           <a routerLink="/" class="logo" aria-label="ShopIeftin – prima pagină">shop<span>ieftin</span></a>
-          <p>Accesorii auto și produse utile, alese să-ți ușureze drumurile de zi cu zi.</p>
+          <p>Produse utile la prețuri mici, alese să-ți ușureze viața de zi cu zi: pentru mașină, casă și cadouri.</p>
           <ul class="contact">
             <li><app-icon name="pin" size="16"></app-icon> Str. Exemplu 10, București</li>
             <li><app-icon name="phone" size="16"></app-icon> <a href="tel:+40757921706">0757 921 706</a></li>

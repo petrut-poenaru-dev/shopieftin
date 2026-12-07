@@ -84,7 +84,7 @@
           <div id="mega-shop" class="mega" [hidden]="panel !== 'shop'">
             <div class="mega-cols">
               <div class="mega-col wide">
-                <h3>Accesorii auto</h3>
+                <h3>Categorii</h3>
                 <ul>
                   <li *ngFor="let c of categories">
                     <a [routerLink]="['/magazin']" [queryParams]="{ cat: c.slug }">{{ c.name }} <small>({{ counts[c.id] || 0 }})</small></a>

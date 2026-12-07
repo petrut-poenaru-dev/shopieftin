@@ -1,5 +1,5 @@
 /* Categories */
-.cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .cat-card { position: relative; display: block; overflow: hidden; background: var(--c-cream); border-radius: var(--radius);
   img { width: 100%; aspect-ratio: 480 / 560; object-fit: cover; transition: transform .6s; }
   &:hover img, &:focus-visible img { transform: scale(1.06); }

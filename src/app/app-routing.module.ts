@@ -9,7 +9,7 @@ import { CompareComponent, WishlistComponent } from './pages/lists.component';
 import { ProductComponent } from './pages/product/product.component';
 
 const routes: Routes = [
-  { path: '', component: HomeComponent, title: 'ShopIeftin – accesorii auto și produse utile' },
+  { path: '', component: HomeComponent, title: 'ShopIeftin – produse utile la prețuri mici' },
   { path: 'magazin', component: CatalogComponent, title: 'Magazin – ShopIeftin' },
   { path: 'produs/:slug', component: ProductComponent },
   { path: 'favorite', component: WishlistComponent, title: 'Favorite – ShopIeftin' },

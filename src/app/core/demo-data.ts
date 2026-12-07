@@ -11,7 +11,9 @@
  *  - stocul (necunoscut în arhivă);
  *  - fotografia și videoclipul pentru „Protecție magnetică pentru parbriz”
  *    au fost adăugate separat (arhiva nu avea imagini pentru el);
- *  - videoclipurile de prezentare (reclamele) pentru celelalte produse.
+ *  - videoclipurile de prezentare (reclamele) pentru celelalte produse;
+ *  - produsele p6–p9 (adăugate pe 07.12.2026, din capturi de ecran):
+ *    prețuri orientative, stoc 25, descrieri scrise după titlu și poză.
  * Evaluările și recenziile lipsesc din arhivă, așa că nu sunt afișate.
  */
 import { Article, Category, Product } from './models';
@@ -24,6 +26,10 @@ export const IMAGES = {
   cloths: img('rola-lavete-microfibra.jpg'),
   antiFog: img('spray-anti-aburire-auto.jpg'),
   ornament: img('decoratiune-auto-acrilica-clips.jpg'),
+  freshBags: img('saculeti-prospetime-alimente-100-buc.jpg'),
+  earrings: img('cercei-dama-cristale.jpg'),
+  socks: img('sosete-groase-iarna.jpg'),
+  watch: img('ceas-dama-cadran-verde-cristale.jpg'),
 };
 
 export const CATEGORIES: Category[] = [
@@ -31,6 +37,8 @@ export const CATEGORIES: Category[] = [
   { id: 'c2', slug: 'incarcare-electronice', name: 'Încărcare & electronice', icon: 'bolt', image: IMAGES.charger, blurb: 'Încărcătoare și cabluri pentru mașină' },
   { id: 'c3', slug: 'curatare-intretinere', name: 'Curățare & întreținere', icon: 'drop', image: IMAGES.cloths, blurb: 'Lavete, spray-uri și soluții pentru geamuri' },
   { id: 'c4', slug: 'decoratiuni-auto', name: 'Decorațiuni auto', icon: 'sparkle', image: IMAGES.ornament, blurb: 'Accente pentru interiorul mașinii' },
+  { id: 'c5', slug: 'casa-bucatarie', name: 'Casă & bucătărie', icon: 'leaf', image: IMAGES.freshBags, blurb: 'Lucruri practice pentru bucătărie și casă' },
+  { id: 'c6', slug: 'moda-accesorii', name: 'Modă & accesorii', icon: 'star', image: IMAGES.watch, blurb: 'Bijuterii, ceasuri și haine pentru sezonul rece' },
 ];
 
 /** The cards shown under "Categorii populare". */
@@ -114,6 +122,58 @@ export const PRODUCTS: Product[] = [
     video: img('decoratiune-auto-acrilica-clips.mp4'),
     tags: ['new'], sold: 0, createdAt: '2026-11-24',
     variants: [v([IMAGES.ornament], 19, 25)],
+  },
+  {
+    id: 'p6', slug: 'saculeti-prospetime-alimente-100-buc', name: 'Set 100 săculeți de prospețime pentru alimente', categoryId: 'c5',
+    shortDescription: 'Capace elastice din folie, pentru boluri, farfurii și caserole.',
+    description: 'Set de 100 de săculeți de prospețime cu margine elastică, care se întind peste boluri, farfurii și caserole ca un capac. Păstrează alimentele și preparatele proaspete în frigider, fără să mai tai folie alimentară de fiecare dată.',
+    specs: [
+      { label: 'Conținut', value: '100 bucăți' },
+      { label: 'Material', value: 'Folie transparentă, cu margine elastică' },
+      { label: 'Utilizare', value: 'Boluri, farfurii, caserole, fructe tăiate' },
+    ],
+    video: img('saculeti-prospetime-alimente-100-buc.mp4'),
+    tags: ['new'], sold: 0, createdAt: '2026-12-07',
+    variants: [v([IMAGES.freshBags], 24, 25, 32)],
+  },
+  {
+    id: 'p7', slug: 'cercei-dama-cristale', name: 'Cercei de damă cu pietre de cristal', categoryId: 'c6',
+    shortDescription: 'Pereche de cercei alungiți, cu șir de pietre de cristal.',
+    description: 'Pereche de cercei de damă cu un șir de pietre de cristal care urcă de-a lungul urechii. Discreți, dar strălucitori, se potrivesc atât la o ținută de zi, cât și la o seară în oraș; o idee bună de cadou.',
+    specs: [
+      { label: 'Conținut', value: '1 pereche (2 cercei)' },
+      { label: 'Pietre', value: 'Cristal' },
+      { label: 'Culoare', value: 'Argintiu' },
+    ],
+    video: img('cercei-dama-cristale.mp4'),
+    tags: ['new'], sold: 0, createdAt: '2026-12-07',
+    variants: [{ ...v([IMAGES.earrings], 39, 25, 59), colorName: 'Argintiu', colorHex: '#c0c4c8' }],
+  },
+  {
+    id: 'p8', slug: 'sosete-groase-iarna', name: 'Șosete groase pentru sezonul rece', categoryId: 'c6',
+    shortDescription: 'Pereche de șosete groase și călduroase, pentru iarnă.',
+    description: 'Pereche de șosete groase, tricotate, cu model în relief, care țin de cald în zilele reci. Comode prin casă, în papuci sau în ghete, pentru serile lungi de iarnă.',
+    specs: [
+      { label: 'Conținut', value: '1 pereche' },
+      { label: 'Sezon', value: 'Toamnă – iarnă' },
+      { label: 'Culoare', value: 'Crem' },
+    ],
+    video: img('sosete-groase-iarna.mp4'),
+    tags: ['new'], sold: 0, createdAt: '2026-12-07',
+    variants: [{ ...v([IMAGES.socks], 19, 25, 25), colorName: 'Crem', colorHex: '#efe6d6' }],
+  },
+  {
+    id: 'p9', slug: 'ceas-dama-cadran-verde-cristale', name: 'Ceas de damă cu cadran verde și pietricele de cristal', categoryId: 'c6',
+    shortDescription: 'Cadran verde în formă de trifoi, cu ramă de pietricele de cristal.',
+    description: 'Ceas de damă cu cadran verde în formă de trifoi, încadrat de pietricele de cristal, pe o brățară aurie cu zale decorative asortate. Un accesoriu elegant, care atrage privirea și se potrivește perfect ca un cadou.',
+    specs: [
+      { label: 'Cadran', value: 'Verde, în formă de trifoi' },
+      { label: 'Ramă', value: 'Pietricele de cristal' },
+      { label: 'Brățară', value: 'Metalică, aurie' },
+    ],
+    video: img('ceas-dama-cadran-verde-cristale.mp4'),
+    tags: ['new', 'featured'], sold: 0, createdAt: '2026-12-07',
+    variants: [{ ...v([IMAGES.watch], 79, 25, 119), colorName: 'Auriu', colorHex: '#c9a45c' }],
   },
 ];
 

@@ -12,6 +12,8 @@ interface Slide {
 }
 
 const SLIDES: { productId: string; eyebrow: string; title: string; text: string }[] = [
+  { productId: 'p9', eyebrow: 'Cadou de sărbători', title: 'Ceas cu cadran verde.', text: 'Cadran în formă de trifoi, ramă cu pietricele de cristal și brățară aurie. Un cadou elegant pentru ea.' },
+  { productId: 'p7', eyebrow: 'Cadou de sărbători', title: 'Cercei cu cristale.', text: 'Un șir de pietre de cristal care urcă de-a lungul urechii. Strălucire discretă, de purtat zi de zi.' },
   { productId: 'p2', eyebrow: 'Încărcare rapidă', title: 'Încărcător 120W.', text: 'Cabluri USB Type-C retractabile, fără fire încurcate prin consolă. Încarci două telefoane deodată.' },
   { productId: 'p4', eyebrow: 'Vizibilitate iarna', title: 'Geamuri fără aburi.', text: 'Spray anti-aburire pentru parbriz, geamuri și oglinzi. Pornești la drum fără să aștepți.' },
   { productId: 'p3', eyebrow: 'Curățenie ușoară', title: 'Lavete din microfibră.', text: 'O rolă extra-large de lavete reutilizabile pentru bord, geamuri și caroserie.' },
