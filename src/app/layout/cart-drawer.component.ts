@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { CartService, FREE_SHIPPING_THRESHOLD } from '../core/cart.service';
+import { CartService } from '../core/cart.service';
 import { CartLine } from '../core/models';
 import { UiService } from '../core/ui.service';
 
@@ -45,12 +45,9 @@ import { UiService } from '../core/ui.service';
 
           <div class="foot" *ngIf="lines.length">
             <ng-container *ngIf="cart.subtotal$ | async as sub">
-              <div class="ship" *ngIf="sub < free; else freeShip">
-                Mai adaugă produse de <strong>{{ free - sub | lei }}</strong> pentru livrare gratuită.
-                <span class="bar"><span [style.width.%]="sub / free * 100"></span></span>
-              </div>
-              <ng-template #freeShip><div class="ship ok"><app-icon name="check" size="16"></app-icon> Ai livrare gratuită!</div></ng-template>
-              <p class="total"><span>Subtotal:</span> <strong class="price" aria-live="polite">{{ sub | lei }}</strong></p>
+              <p class="row-sum"><span>Subtotal:</span> <span>{{ sub | lei }}</span></p>
+              <p class="row-sum"><span><app-icon name="truck" size="16"></app-icon> Transport:</span> <span>{{ cart.shippingFor(sub) | lei }}</span></p>
+              <p class="total"><span>Total:</span> <strong class="price" aria-live="polite">{{ sub + cart.shippingFor(sub) | lei }}</strong></p>
             </ng-container>
             <a class="btn btn-outline btn-block" routerLink="/cos" (click)="ui.closeCart()">Vezi coșul</a>
             <a class="btn btn-block" routerLink="/checkout" (click)="ui.closeCart()">Comandă pe WhatsApp</a>
@@ -72,17 +69,13 @@ import { UiService } from '../core/ui.service';
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
     .rm { position: absolute; right: -8px; top: 12px; width: 34px; height: 34px; }
     .foot { padding: 16px 20px 20px; border-top: 1px solid var(--c-line); display: flex; flex-direction: column; gap: 10px; }
-    .ship { font-size: 13px; }
-    .ship.ok { color: var(--c-olive); display: flex; gap: 6px; align-items: center; font-weight: 600; }
-    .bar { display: block; height: 4px; background: var(--c-cream-2); margin-top: 6px; }
-    .bar span { display: block; height: 100%; background: var(--c-olive); max-width: 100%; }
+    .row-sum { display: flex; justify-content: space-between; align-items: center; margin: 0; font-size: 14px; }
+    .row-sum span:first-child { display: flex; gap: 6px; align-items: center; }
     .total { display: flex; justify-content: space-between; align-items: center; margin: 4px 0; font-weight: 700; font-size: 16px; }
   `],
     standalone: false
 })
 export class CartDrawerComponent {
-  readonly free = FREE_SHIPPING_THRESHOLD;
-
   constructor(public cart: CartService, public ui: UiService, private router: Router) {}
 
   track = (_: number, l: CartLine) => l.productId + l.variantId;

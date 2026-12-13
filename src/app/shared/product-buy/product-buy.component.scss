@@ -20,7 +20,8 @@
 .stock { display: flex; align-items: center; gap: 6px; margin: 0 0 14px; }
 .cart-row { display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
 .add { flex: 1; min-width: 180px; }
-.wa { margin-top: 14px; }
+.ship-note { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--c-olive); margin: -4px 0 12px; }
+.ship-note span { color: var(--c-text); }
 .wa-hint { color: var(--c-muted); font-size: 13px; margin: 6px 0 0; }
 .secondary { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 12px 0; }
 .sec-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 6px 0; font-size: 14px; font-weight: 600;

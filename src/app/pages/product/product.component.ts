@@ -36,7 +36,7 @@ import { findVariant } from '../../core/product-utils';
               <tr><th scope="row">Cod produs</th><td>{{ variant.sku }}</td></tr>
             </table>
             <div *ngIf="tab === 'ship'">
-              <p>Livrare prin curier în 3–7 zile lucrătoare. Livrarea este gratuită pentru comenzile de peste 200 lei; sub acest prag costă 19 lei.</p>
+              <p>Livrare prin curier în 3–7 zile lucrătoare. Transportul costă 19 lei pe comandă.</p>
               <p>Poți returna produsul în 30 de zile. Detalii pe paginile <a class="link-btn" routerLink="/livrare">Livrare</a> și <a class="link-btn" routerLink="/retur">Retur</a>.</p>
             </div>
           </div>

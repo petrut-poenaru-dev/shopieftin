@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CartService, FREE_SHIPPING_THRESHOLD } from '../core/cart.service';
+import { CartService } from '../core/cart.service';
 import { CartLine } from '../core/models';
 
 @Component({
@@ -31,8 +31,7 @@ import { CartLine } from '../core/models';
         <aside class="totals" *ngIf="cart.subtotal$ | async as sub" aria-label="Sumar comandă">
           <h2>Total coș</h2>
           <p><span>Subtotal</span><span>{{ sub | lei }}</span></p>
-          <p><span>Livrare</span><span>{{ cart.shippingFor(sub) ? (cart.shippingFor(sub) | lei) : 'Gratuită' }}</span></p>
-          <p class="hint" *ngIf="sub < free">Mai ai {{ free - sub | lei }} până la livrarea gratuită.</p>
+          <p><span>Transport</span><span>{{ cart.shippingFor(sub) | lei }}</span></p>
           <p class="sum"><span>Total</span><strong class="price">{{ sub + cart.shippingFor(sub) | lei }}</strong></p>
           <a class="btn btn-block" routerLink="/checkout">Comandă pe WhatsApp</a>
         </aside>
@@ -66,7 +65,6 @@ import { CartLine } from '../core/models';
     standalone: false
 })
 export class CartPageComponent {
-  readonly free = FREE_SHIPPING_THRESHOLD;
   constructor(public cart: CartService) {}
   track = (_: number, l: CartLine) => l.productId + l.variantId;
 }

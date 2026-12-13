@@ -75,7 +75,7 @@ interface WhatsAppOrder {
               </ul>
               <ng-container *ngIf="cart.subtotal$ | async as sub">
                 <p><span>Subtotal</span><span>{{ sub | lei }}</span></p>
-                <p><span>Livrare</span><span>{{ cart.shippingFor(sub) ? (cart.shippingFor(sub) | lei) : 'Gratuită' }}</span></p>
+                <p><span>Transport</span><span>{{ cart.shippingFor(sub) | lei }}</span></p>
                 <p class="sum"><span>Total</span><strong class="price">{{ sub + cart.shippingFor(sub) | lei }}</strong></p>
               </ng-container>
               <p class="how"><span>Metodă de comandă</span><strong>WhatsApp</strong></p>
@@ -170,7 +170,7 @@ export class CheckoutComponent {
       ...items,
       '',
       `Subtotal: ${formatLei(sub)}`,
-      `Livrare: ${shipping ? formatLei(shipping) : 'gratuită'}`,
+      `Transport: ${formatLei(shipping)}`,
       `*Total: ${formatLei(sub + shipping)}*`,
       '',
       `Nume: ${v.name}`,

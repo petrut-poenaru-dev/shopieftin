@@ -2,7 +2,7 @@ import { Component, ElementRef, HostListener, OnInit } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { AccountService } from '../../core/account.service';
-import { CartService, FREE_SHIPPING_THRESHOLD } from '../../core/cart.service';
+import { CartService, SHIPPING_FEE } from '../../core/cart.service';
 import { CatalogService } from '../../core/catalog.service';
 import { IMAGES } from '../../core/demo-data';
 import { CompareService, WishlistService } from '../../core/id-list.service';
@@ -21,7 +21,7 @@ export class HeaderComponent implements OnInit {
   categories: Category[] = [];
   counts: Record<string, number> = {};
   panel: Panel = null;
-  readonly freeShipping = FREE_SHIPPING_THRESHOLD;
+  readonly shipping = SHIPPING_FEE;
   readonly megaImage = IMAGES.charger;
   private closeTimer?: ReturnType<typeof setTimeout>;
 

@@ -19,7 +19,7 @@ import { Article } from '../core/models';
           <h2>Termene și costuri</h2>
           <ul class="bul">
             <li>Livrare prin curier în 3–7 zile lucrătoare pentru produsele aflate în stoc.</li>
-            <li>Livrare gratuită pentru comenzile de peste 200 lei; sub acest prag costul este de 19 lei.</li>
+            <li>Transportul costă 19 lei pe comandă, indiferent de valoarea ei.</li>
             <li>Comenzile se plasează pe WhatsApp, la <a href="https://wa.me/40757600008" target="_blank" rel="noopener">0757 600 008</a>. Acolo îți confirmăm comanda și modalitatea de plată.</li>
           </ul>
           <h2>Urmărirea comenzii</h2>

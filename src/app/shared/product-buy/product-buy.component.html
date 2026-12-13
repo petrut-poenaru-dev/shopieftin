@@ -13,6 +13,8 @@
     <ins><span class="sr-only">Preț: </span>{{ variant.price | lei }}</ins>
     <span class="label sale pill" *ngIf="discount">-{{ discount }}%</span>
   </p>
+  <p class="ship-note"><app-icon name="truck" size="16"></app-icon>
+    <span><strong>{{ variant.price | lei }} + {{ shipping | lei }} transport</strong> · total {{ variant.price + shipping | lei }}</span></p>
 
   <p class="short">{{ product.shortDescription }}</p>
 
@@ -40,10 +42,7 @@
     </button>
   </div>
 
-  <a *ngIf="variant.stock > 0" class="btn btn-wa btn-block wa" [href]="whatsappLink" target="_blank" rel="noopener">
-    <app-icon name="chat" size="18"></app-icon> Comandă rapid pe WhatsApp
-  </a>
-  <p class="wa-hint">Toate comenzile se fac pe WhatsApp, la {{ phone }}.</p>
+  <p class="wa-hint">Adaugă produsul în coș, apoi finalizează comanda: se trimite pe WhatsApp, la {{ phone }}. Transportul costă {{ shipping | lei }} pe comandă.</p>
 
   <div class="secondary">
     <button type="button" class="sec-btn" (click)="toggleWishlist()" [attr.aria-pressed]="wishlist.has(product.id)">

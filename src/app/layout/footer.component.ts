@@ -8,7 +8,7 @@ import { COMPANY, COMPANY_ID_LINE } from '../core/company';
     template: `
     <section class="perks" aria-label="Avantaje">
       <div class="container perks-in">
-        <div class="perk"><app-icon name="truck" size="30"></app-icon><div><strong>Livrare gratuită</strong><span>pentru comenzi peste 200 lei</span></div></div>
+        <div class="perk"><app-icon name="truck" size="30"></app-icon><div><strong>Livrare prin curier</strong><span>19 lei transport, în toată țara</span></div></div>
         <div class="perk"><app-icon name="return" size="30"></app-icon><div><strong>Retur în 30 de zile</strong><span>simplu, fără întrebări</span></div></div>
         <div class="perk"><app-icon name="shield" size="30"></app-icon><div><strong>Garanție 2 ani</strong><span>la toate produsele</span></div></div>
         <div class="perk"><app-icon name="phone" size="30"></app-icon><div><strong>Suport clienți</strong><span>Luni–Vineri, 9:00–18:00</span></div></div>

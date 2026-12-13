@@ -5,7 +5,7 @@ import { CatalogService } from './catalog.service';
 import { CartItem, CartLine } from './models';
 import { StorageService } from './storage.service';
 
-export const FREE_SHIPPING_THRESHOLD = 200;
+/** Transport fix pe comandă, prin curier. */
 export const SHIPPING_FEE = 19;
 const KEY = 'cart';
 const MAX_QTY = 99;
@@ -64,7 +64,7 @@ export class CartService {
   }
 
   shippingFor(subtotal: number): number {
-    return subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+    return subtotal > 0 ? SHIPPING_FEE : 0;
   }
 
   private commit(items: CartItem[]): void {

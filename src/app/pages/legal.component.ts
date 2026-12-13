@@ -45,7 +45,7 @@ type LegalPage = 'termeni' | 'confidentialitate' | 'retragere';
         <h2>5. Livrarea</h2>
         <ul class="bul">
           <li>Livrăm prin curier, pe teritoriul României, de regulă în 3–7 zile lucrătoare de la confirmarea comenzii, pentru produsele aflate în stoc. Termenul maxim de livrare este de 30 de zile.</li>
-          <li>Livrarea este gratuită pentru comenzile de peste 200 lei; sub acest prag costul este de 19 lei.</li>
+          <li>Costul transportului este de 19 lei pe comandă și este afișat la produs, în coș și în mesajul comenzii.</li>
           <li>Riscul de pierdere sau deteriorare a produselor trece asupra ta în momentul în care tu (sau o persoană desemnată de tine) intri în posesia lor. Te rugăm să verifici coletul la primire.</li>
         </ul>
         <p>Detalii pe pagina <a routerLink="/livrare">Livrare</a>.</p>

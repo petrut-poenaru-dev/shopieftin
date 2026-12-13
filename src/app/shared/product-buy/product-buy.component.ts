@@ -1,12 +1,11 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
-import { CartService } from '../../core/cart.service';
+import { CartService, SHIPPING_FEE } from '../../core/cart.service';
 import { CatalogService } from '../../core/catalog.service';
 import { CompareService, WishlistService } from '../../core/id-list.service';
 import { Category, Product, ProductVariant } from '../../core/models';
 import { discountPercent, stockLabel } from '../../core/product-utils';
 import { UiService } from '../../core/ui.service';
-import { PHONE_DISPLAY, whatsappUrl } from '../../core/whatsapp';
-import { formatLei } from '../pipes';
+import { PHONE_DISPLAY } from '../../core/whatsapp';
 
 /**
  * Product info + variant selector + add-to-cart.
@@ -28,6 +27,7 @@ export class ProductBuyComponent implements OnChanges {
   qty = 1;
   category?: Category;
   readonly phone = PHONE_DISPLAY;
+  readonly shipping = SHIPPING_FEE;
 
   constructor(
     private catalog: CatalogService,
@@ -56,14 +56,6 @@ export class ProductBuyComponent implements OnChanges {
 
   get maxQty(): number {
     return Math.max(1, Math.min(99, this.variant.stock - this.inCart));
-  }
-
-  /** Comandă directă a produsului afișat, cu cantitatea aleasă. */
-  get whatsappLink(): string {
-    const variant = this.product.variants.length > 1 ? ` (${this.variant.colorName})` : '';
-    return whatsappUrl(
-      `Bună ziua! Aș dori să comand: ${this.product.name}${variant} × ${this.qty} – ${formatLei(this.variant.price * this.qty)}.`,
-    );
   }
 
   get canAdd(): boolean {
