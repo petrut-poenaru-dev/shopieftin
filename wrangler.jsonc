@@ -1,0 +1,12 @@
+// Configurare Cloudflare Workers pentru site-ul static Angular.
+// "single-page-application": orice adresă care nu e un fișier (ex. /produs/..., /cos, /termeni-si-conditii)
+// primește index.html, iar Angular afișează pagina corectă. Fără asta, linkurile copiate dau 404.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shopieftin",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist/frontend",
+    "not_found_handling": "single-page-application"
+  }
+}

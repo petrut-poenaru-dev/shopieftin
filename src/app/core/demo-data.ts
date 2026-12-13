@@ -134,7 +134,7 @@ export const PRODUCTS: Product[] = [
     ],
     video: img('saculeti-prospetime-alimente-100-buc.mp4'),
     tags: ['new'], sold: 0, createdAt: '2026-12-07',
-    variants: [v([IMAGES.freshBags], 24, 25, 32)],
+    variants: [v([IMAGES.freshBags], 49, 25, 100)],
   },
   {
     id: 'p7', slug: 'cercei-dama-cristale', name: 'Cercei de damă cu pietre de cristal', categoryId: 'c6',
@@ -147,7 +147,7 @@ export const PRODUCTS: Product[] = [
     ],
     video: img('cercei-dama-cristale.mp4'),
     tags: ['new'], sold: 0, createdAt: '2026-12-07',
-    variants: [{ ...v([IMAGES.earrings], 39, 25, 59), colorName: 'Argintiu', colorHex: '#c0c4c8' }],
+    variants: [{ ...v([IMAGES.earrings], 49, 25, 99), colorName: 'Argintiu', colorHex: '#c0c4c8' }],
   },
   {
     id: 'p8', slug: 'sosete-groase-iarna', name: 'Șosete groase pentru sezonul rece', categoryId: 'c6',
@@ -160,7 +160,7 @@ export const PRODUCTS: Product[] = [
     ],
     video: img('sosete-groase-iarna.mp4'),
     tags: ['new'], sold: 0, createdAt: '2026-12-07',
-    variants: [{ ...v([IMAGES.socks], 19, 25, 25), colorName: 'Crem', colorHex: '#efe6d6' }],
+    variants: [{ ...v([IMAGES.socks], 39, 25, 78), colorName: 'Crem', colorHex: '#efe6d6' }],
   },
   {
     id: 'p9', slug: 'ceas-dama-cadran-verde-cristale', name: 'Ceas de damă cu cadran verde și pietricele de cristal', categoryId: 'c6',

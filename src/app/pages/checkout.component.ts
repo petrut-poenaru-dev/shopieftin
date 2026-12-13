@@ -79,7 +79,7 @@ interface WhatsAppOrder {
                 <p class="sum"><span>Total</span><strong class="price">{{ sub + cart.shippingFor(sub) | lei }}</strong></p>
               </ng-container>
               <p class="how"><span>Metodă de comandă</span><strong>WhatsApp</strong></p>
-              <label class="check terms"><input type="checkbox" formControlName="terms" [attr.aria-invalid]="bad('terms')" /> Am citit condițiile de livrare și retur *</label>
+              <label class="check terms"><input type="checkbox" formControlName="terms" [attr.aria-invalid]="bad('terms')" /> Am citit și accept <a routerLink="/termeni-si-conditii" target="_blank">Termenii și condițiile</a> și <a routerLink="/politica-de-confidentialitate" target="_blank">Politica de confidențialitate</a> *</label>
               <small class="err" *ngIf="bad('terms')">Trebuie să accepți condițiile.</small>
               <button type="submit" class="btn btn-block btn-wa"><app-icon name="chat" size="18"></app-icon> Trimite comanda pe WhatsApp</button>
             </aside>

@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Observable, map, switchMap } from 'rxjs';
 import { AccountService } from '../core/account.service';
 import { CatalogService } from '../core/catalog.service';
+import { COMPANY, COMPANY_ID_LINE } from '../core/company';
 import { Article } from '../core/models';
 
 /** Contact / Livrare / Retur – static content chosen by route data `page`. */
@@ -19,28 +20,32 @@ import { Article } from '../core/models';
           <ul class="bul">
             <li>Livrare prin curier în 3–7 zile lucrătoare pentru produsele aflate în stoc.</li>
             <li>Livrare gratuită pentru comenzile de peste 200 lei; sub acest prag costul este de 19 lei.</li>
-            <li>Comenzile se plasează pe WhatsApp, la <a href="https://wa.me/40757921706" target="_blank" rel="noopener">0757 921 706</a>. Acolo îți confirmăm comanda și modalitatea de plată.</li>
+            <li>Comenzile se plasează pe WhatsApp, la <a href="https://wa.me/40757600008" target="_blank" rel="noopener">0757 600 008</a>. Acolo îți confirmăm comanda și modalitatea de plată.</li>
           </ul>
           <h2>Urmărirea comenzii</h2>
-          <p>După expediere primești pe e-mail numărul AWB și linkul de urmărire.</p>
+          <p>După expediere îți trimitem pe WhatsApp numărul AWB, ca să poți urmări coletul.</p>
+          <p>Condițiile complete sunt în <a routerLink="/termeni-si-conditii">Termeni și condiții</a>.</p>
         </ng-container>
         <ng-container *ngSwitchCase="'retur'">
           <h2>Retur în 30 de zile</h2>
-          <p>Poți returna orice produs nefolosit, în ambalajul original, în termen de 30 de zile de la primire.</p>
+          <p>Te poți răzgândi fără să ne explici motivul: ai la dispoziție 30 de zile de la primirea produsului ca să ne anunți că vrei să-l returnezi.</p>
           <ol class="bul num">
-            <li>Scrie-ne la contact&#64;exemplu.ro cu numărul comenzii.</li>
-            <li>Programăm ridicarea prin curier.</li>
-            <li>Rambursăm suma în maximum 14 zile de la primirea produsului.</li>
+            <li>Anunță-ne pe WhatsApp, la <a href="https://wa.me/40757600008" target="_blank" rel="noopener">0757 600 008</a>, <ng-container *ngIf="email">sau pe e-mail, la {{ email }}, </ng-container>cu numărul comenzii. Poți folosi <a routerLink="/formular-retragere">formularul de retragere</a>, dar nu e obligatoriu.</li>
+            <li>Trimite produsul înapoi în cel mult 14 zile de la data la care ne-ai anunțat. Costul transportului pentru retur este suportat de tine, cu excepția produselor defecte sau livrate greșit.</li>
+            <li>Îți rambursăm toți banii, inclusiv livrarea standard, în cel mult 14 zile de la data la care ne-ai anunțat retragerea. Putem amâna plata până primim produsul sau dovada că l-ai expediat.</li>
           </ol>
+          <p>Nu se pot returna produsele sigilate din motive de igienă (de exemplu, cercei sau șosete) dacă au fost desigilate după livrare.
+            Produsele defecte sau neconforme sunt acoperite de garanția legală de 2 ani. Toate detaliile sunt în <a routerLink="/termeni-si-conditii">Termeni și condiții</a>.</p>
         </ng-container>
         <ng-container *ngSwitchDefault>
           <div class="contact">
             <div>
               <h2>Date de contact</h2>
-              <p><app-icon name="pin" size="16"></app-icon> Str. Exemplu 10, București</p>
-              <p><app-icon name="phone" size="16"></app-icon> <a href="tel:+40757921706">0757 921 706</a></p>
-              <p><app-icon name="chat" size="16"></app-icon> <a href="https://wa.me/40757921706" target="_blank" rel="noopener">Scrie-ne pe WhatsApp</a></p>
-              <p><app-icon name="mail" size="16"></app-icon> <a href="mailto:contact@exemplu.ro">contact&#64;exemplu.ro</a></p>
+              <p *ngIf="company.address"><app-icon name="pin" size="16"></app-icon> {{ company.address }}</p>
+              <p *ngIf="idLine">{{ idLine }}</p>
+              <p><app-icon name="phone" size="16"></app-icon> <a href="tel:+40757600008">0757 600 008</a></p>
+              <p><app-icon name="chat" size="16"></app-icon> <a href="https://wa.me/40757600008" target="_blank" rel="noopener">Scrie-ne pe WhatsApp</a></p>
+              <p *ngIf="email"><app-icon name="mail" size="16"></app-icon> <a [href]="'mailto:' + email">{{ email }}</a></p>
               <p>Luni–Vineri 9:00–18:00, Sâmbătă 10:00–14:00</p>
             </div>
             <form [formGroup]="f" (ngSubmit)="send()" novalidate *ngIf="!sent; else ok">
@@ -74,6 +79,9 @@ import { Article } from '../core/models';
 export class InfoPageComponent {
   page: 'contact' | 'livrare' | 'retur' = 'contact';
   sent = false;
+  readonly company = COMPANY;
+  readonly idLine = COMPANY_ID_LINE;
+  readonly email = COMPANY.email;
   readonly titles: Record<string, string> = { contact: 'Contact', livrare: 'Livrare', retur: 'Retur și rambursare' };
   readonly f = this.fb.nonNullable.group({
     name: ['', Validators.required],

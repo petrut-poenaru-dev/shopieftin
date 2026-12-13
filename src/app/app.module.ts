@@ -18,6 +18,7 @@ import { CheckoutComponent } from './pages/checkout.component';
 import { HeroSliderComponent } from './pages/home/hero-slider.component';
 import { HomeComponent } from './pages/home/home.component';
 import { AccountComponent, ArticleComponent, ArticlesComponent, InfoPageComponent, NotFoundComponent } from './pages/info.components';
+import { LegalPageComponent } from './pages/legal.component';
 import { CompareComponent, WishlistComponent } from './pages/lists.component';
 import { ProductComponent } from './pages/product/product.component';
 import { GalleryComponent } from './shared/gallery.component';
@@ -42,7 +43,7 @@ registerLocaleData(localeRo);
     HeaderComponent, SearchBoxComponent, MobileMenuComponent, CartDrawerComponent, FooterComponent, ToastsComponent,
     // pages
     HomeComponent, HeroSliderComponent, CatalogComponent, ProductComponent, WishlistComponent, CompareComponent,
-    CartPageComponent, CheckoutComponent, InfoPageComponent, AccountComponent, ArticlesComponent, ArticleComponent, NotFoundComponent,
+    CartPageComponent, CheckoutComponent, InfoPageComponent, AccountComponent, ArticlesComponent, ArticleComponent, NotFoundComponent, LegalPageComponent,
   ],
   imports: [BrowserModule, FormsModule, ReactiveFormsModule, AppRoutingModule],
   providers: [{ provide: LOCALE_ID, useValue: 'ro' }],

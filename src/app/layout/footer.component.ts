@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CatalogService } from '../core/catalog.service';
 import { Category } from '../core/models';
+import { COMPANY, COMPANY_ID_LINE } from '../core/company';
 
 @Component({
     selector: 'app-footer',
@@ -19,9 +20,9 @@ import { Category } from '../core/models';
           <a routerLink="/" class="logo" aria-label="ShopIeftin – prima pagină">shop<span>ieftin</span></a>
           <p>Produse utile la prețuri mici, alese să-ți ușureze viața de zi cu zi: pentru mașină, casă și cadouri.</p>
           <ul class="contact">
-            <li><app-icon name="pin" size="16"></app-icon> Str. Exemplu 10, București</li>
-            <li><app-icon name="phone" size="16"></app-icon> <a href="tel:+40757921706">0757 921 706</a></li>
-            <li><app-icon name="mail" size="16"></app-icon> <a href="mailto:contact@exemplu.ro">contact&#64;exemplu.ro</a></li>
+            <li *ngIf="company.address"><app-icon name="pin" size="16"></app-icon> {{ company.address }}</li>
+            <li><app-icon name="phone" size="16"></app-icon> <a href="tel:+40757600008">0757 600 008</a></li>
+            <li *ngIf="company.email"><app-icon name="mail" size="16"></app-icon> <a [href]="'mailto:' + company.email">{{ company.email }}</a></li>
           </ul>
         </div>
         <nav class="col" aria-label="Categorii">
@@ -38,6 +39,15 @@ import { Category } from '../core/models';
             <li><a routerLink="/comparatie">Comparație produse</a></li>
           </ul>
         </nav>
+        <nav class="col" aria-label="Informații legale">
+          <h2>Legal</h2>
+          <ul>
+            <li><a routerLink="/termeni-si-conditii">Termeni și condiții</a></li>
+            <li><a routerLink="/politica-de-confidentialitate">Politica de confidențialitate</a></li>
+            <li><a routerLink="/formular-retragere">Formular de retragere</a></li>
+            <li><a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a></li>
+          </ul>
+        </nav>
         <nav class="col" aria-label="Descoperă">
           <h2>Descoperă</h2>
           <ul>
@@ -48,10 +58,15 @@ import { Category } from '../core/models';
           </ul>
         </nav>
       </div>
+      <div class="container badges">
+        <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener" title="ANPC – Soluționarea alternativă a litigiilor">
+          <img src="assets/legal/anpc-sal.png" alt="ANPC – Soluționarea alternativă a litigiilor" width="250" height="62" loading="lazy" />
+        </a>
+      </div>
       <div class="bottom">
         <div class="container bottom-in">
-          <span>© {{ year }} ShopIeftin. Toate drepturile rezervate.</span>
-          <span class="note">Comenzile se fac pe WhatsApp, la 0757 921 706.</span>
+          <span>© {{ year }} ShopIeftin<ng-container *ngIf="idLine"> · {{ idLine }}</ng-container>. Toate drepturile rezervate.</span>
+          <span class="note">Comenzile se fac pe WhatsApp, la 0757 600 008.</span>
         </div>
       </div>
     </footer>`,
@@ -63,7 +78,7 @@ import { Category } from '../core/models';
     .perk strong { font-family: var(--font-head); font-size: 15px; }
     .perk span { color: var(--c-muted); font-size: 14px; }
     .footer { background: var(--c-cream); }
-    .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; padding-top: 60px; padding-bottom: 40px; }
+    .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1.2fr; gap: 30px; padding-top: 60px; padding-bottom: 40px; }
     .logo { font: 700 30px var(--font-head); letter-spacing: -1px; display: inline-block; margin-bottom: 12px; }
     .logo span { color: var(--c-olive); }
     .about p { color: var(--c-muted); max-width: 320px; }
@@ -71,6 +86,8 @@ import { Category } from '../core/models';
     h2 { font-size: 15px; text-transform: uppercase; margin-bottom: 18px; }
     .col li { margin-bottom: 9px; }
     .col a:hover { color: var(--c-olive); text-decoration: underline; }
+    .badges { display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 24px; }
+    .badges img { display: block; width: 250px; max-width: 100%; height: auto; }
     .bottom { border-top: 1px solid var(--c-line); font-size: 13px; color: var(--c-muted); }
     .bottom-in { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
     @media (max-width: 1024px) { .perks-in { grid-template-columns: repeat(2, 1fr); } .cols { grid-template-columns: 1fr 1fr; } }
@@ -81,6 +98,8 @@ import { Category } from '../core/models';
 export class FooterComponent implements OnInit {
   categories: Category[] = [];
   readonly year = new Date().getFullYear();
+  readonly company = COMPANY;
+  readonly idLine = COMPANY_ID_LINE;
 
   constructor(private catalog: CatalogService) {}
 
