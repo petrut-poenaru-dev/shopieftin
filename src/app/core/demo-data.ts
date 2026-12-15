@@ -13,7 +13,9 @@
  *    au fost adăugate separat (arhiva nu avea imagini pentru el);
  *  - videoclipurile de prezentare (reclamele) pentru celelalte produse;
  *  - produsele p6–p9 (adăugate pe 07.12.2026, din capturi de ecran):
- *    prețuri orientative, stoc 25, descrieri scrise după titlu și poză.
+ *    prețuri orientative, stoc 25, descrieri scrise după titlu și poză;
+ *  - produsul p10 (adăugat pe 15.12.2026, din capturi de ecran): preț real,
+ *    stoc 25 orientativ, descriere scrisă după titlu și poze.
  * Evaluările și recenziile lipsesc din arhivă, așa că nu sunt afișate.
  */
 import { Article, Category, Product } from './models';
@@ -30,6 +32,9 @@ export const IMAGES = {
   earrings: img('cercei-dama-cristale.jpg'),
   socks: img('sosete-groase-iarna.jpg'),
   watch: img('ceas-dama-cadran-verde-cristale.jpg'),
+  oilBrush: img('perie-ulei-nutritiv.jpg'),
+  oilBrush2: img('perie-ulei-nutritiv-2.jpg'),
+  oilBrush3: img('perie-ulei-nutritiv-3.jpg'),
 };
 
 export const CATEGORIES: Category[] = [
@@ -174,6 +179,20 @@ export const PRODUCTS: Product[] = [
     video: img('ceas-dama-cadran-verde-cristale.mp4'),
     tags: ['new', 'featured'], sold: 0, createdAt: '2026-12-07',
     variants: [{ ...v([IMAGES.watch], 79, 25, 119), colorName: 'Auriu', colorHex: '#c9a45c' }],
+  },
+  {
+    id: 'p10', slug: 'perie-ulei-nutritiv', name: 'Perie cu ulei nutritiv', categoryId: 'c6',
+    shortDescription: 'Perie de păr transparentă, cu rezervor pentru ulei și vârfuri metalice rotunjite.',
+    description: 'Perie de păr cu rezervor încorporat pentru ulei nutritiv. Scoți dopul, umpli rezervorul cu uleiul sau masca ta hidratantă și ești gata. Uleiul ajunge la cele 6 vârfuri metalice rotunjite și se aplică direct în timp ce te piepteni, fără să-ți mai ungi mâinile. Corpul transparent îți arată dintr-o privire cât ulei a mai rămas.',
+    specs: [
+      { label: 'Rezervor', value: 'Transparent, reîncărcabil, cu dop' },
+      { label: 'Vârfuri', value: '6, metalice, rotunjite' },
+      { label: 'Utilizare', value: 'Aplicarea uleiului pe păr și scalp' },
+      { label: 'Culoare', value: 'Transparent' },
+    ],
+    video: img('perie-ulei-nutritiv.mp4'),
+    tags: ['new', 'featured'], sold: 0, createdAt: '2026-12-15',
+    variants: [{ ...v([IMAGES.oilBrush, IMAGES.oilBrush2, IMAGES.oilBrush3], 29, 25), colorName: 'Transparent', colorHex: '#e8ecef' }],
   },
 ];
 
