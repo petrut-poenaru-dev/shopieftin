@@ -17,7 +17,7 @@ import { COMPANY, COMPANY_ID_LINE } from '../core/company';
     <footer class="footer">
       <div class="container cols">
         <div class="col about">
-          <a routerLink="/" class="logo" aria-label="ShopIeftin – prima pagină">shop<span>ieftin</span></a>
+          <a routerLink="/" class="logo" aria-label="ShopIeftin – prima pagină"><img src="assets/logo.png" alt="" width="437" height="360" loading="lazy" /></a>
           <p>Produse utile la prețuri mici, alese să-ți ușureze viața de zi cu zi: pentru mașină, casă și cadouri.</p>
           <ul class="contact">
             <li *ngIf="company.address"><app-icon name="pin" size="16"></app-icon> {{ company.address }}</li>
@@ -79,8 +79,8 @@ import { COMPANY, COMPANY_ID_LINE } from '../core/company';
     .perk span { color: var(--c-muted); font-size: 14px; }
     .footer { background: var(--c-cream); }
     .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1.2fr; gap: 30px; padding-top: 60px; padding-bottom: 40px; }
-    .logo { font: 700 30px var(--font-head); letter-spacing: -1px; display: inline-block; margin-bottom: 12px; }
-    .logo span { color: var(--c-olive); }
+    .logo { display: inline-block; margin-bottom: 12px; }
+    .logo img { display: block; height: 120px; width: auto; }
     .about p { color: var(--c-muted); max-width: 320px; }
     .contact li { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 14px; }
     h2 { font-size: 15px; text-transform: uppercase; margin-bottom: 18px; }
